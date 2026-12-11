@@ -312,7 +312,7 @@ footer {
   .look-picker a span { white-space: normal; }
 }
 
-.gallery-catalog > h2, .salon-benefits h2, .specialist-profile > h2 {
+.salon-benefits h2, .specialist-profile > h2 {
   margin-bottom: var(--heading-gap);
 }
 .gallery-wall {
@@ -431,59 +431,103 @@ body:has(.product-sheet[open]) { overflow: hidden; }
   mask-composite: intersect;
 }
 .welcome-photo img { display: block; width: 100%; height: auto; }
-.myopia, .salon-offer {
+.catalog-heading, .price-heading {
+  display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap;
+  gap: 16px; margin-bottom: var(--heading-gap);
+}
+.catalog-links { display: flex; gap: 8px; }
+.catalog-links a {
+  padding: 10px 18px; border: 1px solid #dfc1cc; border-radius: 32px;
+  color: var(--wine); font-size: 16px;
+}
+.catalog-links a:hover, .catalog-links a:focus-visible { background: #f4e5eb; }
+.myopia, .lens-guide {
   display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  align-items: center; gap: clamp(24px, 4vw, 64px);
+  align-items: start; gap: clamp(24px, 4vw, 64px);
 }
-.myopia-copy > p { max-width: 54ch; }
-.myopia-copy > h2 { margin-bottom: clamp(14px, 2vw, 24px); }
+.myopia figure { grid-area: 1 / 1; overflow: hidden; border: 1px solid var(--photo-border); border-radius: 12px; background: white; }
+.myopia figure > img { display: block; width: 100%; height: auto; }
+.myopia figcaption img { width: 90px; height: auto; }
+.myopia figcaption {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 12px 5%; color: #65585d; font-size: 13px; text-align: right;
+}
+.myopia-copy > h2, .guide-intro h2 { margin-bottom: clamp(16px, 2vw, 24px); }
+.myopia-copy > p, .guide-intro p { max-width: 48ch; font-size: clamp(17px, 1.3vw, 20px); }
 .myopia-copy > p + p { margin-top: 14px; }
-.myopia figure > img, .salon-offer img {
-  display: block; width: 100%; height: auto; border-radius: 12px;
-  border: 1px solid var(--photo-border);
-}
-.myopia figcaption img { width: 104px; height: auto; }
-.myopia figcaption { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 16px; padding: 12px 16px; background: white; border-radius: 10px; margin-top: 8px; color: #65585d; font-size: 13px; }
+.myopia .lens-detail { margin-top: 22px; }
+.myopia .btn, .salon-offer .btn { margin-top: 22px; }
 .salon-offer {
-  margin-top: clamp(24px, 4vw, 48px); padding: clamp(20px, 4vw, 56px);
-  background: #fce1c4; border-radius: 12px;
+  display: grid; grid-template-columns: 48% 52%; align-items: center; overflow: hidden;
+  margin-top: clamp(16px, 2vw, 28px); background: #ffccb9; border-radius: 10px;
 }
-.salon-offer h2 { font-size: clamp(38px, 4.6vw, 70px); margin-bottom: 14px; }
-.salon-offer h2 em, .price-groups dd { white-space: nowrap; }
-.salon-offer .btn, .myopia .btn { margin-top: 20px; }
-.salon-prices, .lens-guide { margin-top: clamp(32px, 5vw, 68px); }
-.salon-prices > h2, .lens-guide > h2 { margin-bottom: clamp(16px, 3vw, 34px); }
+.salon-offer > div { padding: clamp(24px, 3.4vw, 54px) 0 clamp(24px, 3.4vw, 54px) 10%; }
+.salon-offer img { display: block; width: 100%; height: auto; mask-image: linear-gradient(to right, transparent, black 8%), linear-gradient(transparent, black 12%, black 90%, transparent); mask-composite: intersect; }
+.salon-offer h2 { font-size: clamp(27px, 2.9vw, 46px); margin-bottom: 18px; }
+.salon-offer h2 em { display: block; font-size: 3.35em; line-height: .96; letter-spacing: -.08em; margin: 0 0 18px -.035em; }
+.salon-offer p { max-width: 42ch; }
+.salon-prices, .lens-guide { margin-top: var(--chapter-gap); }
+.price-heading a, .guide-call { display: inline-flex; align-items: center; gap: 8px; color: var(--wine); }
+.price-heading a:hover, .guide-call:hover { text-decoration: underline; text-underline-offset: 4px; }
 .price-groups {
-  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: clamp(20px, 4vw, 64px);
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(14px, 1.5vw, 22px);
 }
+.price-groups > div { padding: clamp(22px, 2.6vw, 40px); background: #f7eeed; border-radius: 12px; }
+.price-groups > div + div { background: #f5f0ea; }
 .price-groups h3, .lens-detail summary {
-  font: 650 clamp(19px, 2vw, 26px)/1.2 system-ui,sans-serif;
-  letter-spacing: -.025em;
+  font: 560 clamp(20px, 1.8vw, 28px)/1.15 system-ui,sans-serif; letter-spacing: -.045em;
 }
+.price-groups h3 { font-size: clamp(24px, 2.1vw, 32px); }
 .price-groups dl { margin: 12px 0 0; }
-.price-groups dl + h3 { margin-top: 24px; }
+.price-groups dl + h3 { margin-top: clamp(24px, 2vw, 32px); }
 .price-groups dl > div {
   display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline;
-  gap: 16px; padding-block: 10px; border-bottom: 1px solid var(--rule);
+  gap: 14px; padding-block: 12px; line-height: 1.35; font-size: clamp(16px, 1.22vw, 19px);
 }
-.price-groups dd { margin: 0; font-variant-numeric: tabular-nums; }
-.visit-address p + p { margin-top: 10px; }
-.price-source { margin-block: 16px 24px; color: #65585d; font-size: 14px; }
-.price-groups a, .price-source a, .product-section-link, #services p a {
-  text-decoration: underline; text-underline-offset: .18em;
+.price-groups dl > div + div { border-top: 1px solid #44203320; }
+.price-groups dd { margin: 0; font-variant-numeric: tabular-nums; white-space: nowrap; color: var(--wine); font-weight: 550; }
+.visit-address p + p { margin-top: 12px; color: #67555e; font-size: 16px; }
+.price-source { margin-block: 16px clamp(28px, 3vw, 44px); color: #65585d; font-size: 15px; }
+.price-groups a, .product-section-link, #services p a { text-decoration: underline; text-underline-offset: .18em; }
+.guide-intro p { max-width: 40ch; }
+.guide-call { margin-top: 20px; }
+.lens-detail { border-bottom: 1px solid var(--rule); }
+.lens-detail:first-of-type { border-top: 1px solid var(--rule); }
+.lens-detail summary {
+  display: flex; align-items: center; gap: clamp(12px, 1.3vw, 20px); cursor: pointer;
+  list-style: none; padding-block: clamp(16px, 1.5vw, 24px);
 }
-.lens-guide > p, .lens-detail p { max-width: 66ch; }
-.lens-guide > p { margin-bottom: 18px; }
-.lens-detail { padding-block: 14px; border-block-end: 1px solid var(--rule); }
-.lens-detail:first-of-type { border-block-start: 1px solid var(--rule); }
-.myopia .lens-detail { margin-top: 18px; }
-.lens-detail summary { cursor: pointer; }
-.lens-detail p { margin-top: 12px; }
+.lens-detail summary::-webkit-details-marker { display: none; }
+.lens-detail summary svg { width: 1.25em; flex: none; fill: none; stroke: var(--wine); stroke-width: 1.45; stroke-linejoin: round; stroke-linecap: round; }
+.lens-detail summary::after {
+  content: ""; margin-left: auto; flex: none; width: 34px; height: 34px; border-radius: 50%;
+  color: var(--wine); background: linear-gradient(currentColor,currentColor) center/14px 2px no-repeat,
+    linear-gradient(currentColor,currentColor) center/2px 14px no-repeat, #f4e5eb;
+}
+.lens-detail[open] summary, .lens-detail summary:hover { color: var(--wine); }
+.lens-detail[open] summary::after { background: linear-gradient(white,white) center/14px 2px no-repeat var(--wine); }
+.lens-detail p { max-width: 68ch; margin-bottom: 14px; color: #55444c; font-size: clamp(16px, 1.22vw, 19px); }
+.lens-detail p:last-child { margin-bottom: 24px; }
 .product-sheet .product-section-link { display: inline-block; margin-top: 12px; }
+@media (max-width: 960px) {
+  .price-groups, .lens-guide, .myopia { grid-template-columns: minmax(0, 1fr); }
+  .guide-intro p, .myopia-copy > p { max-width: 62ch; }
+  .myopia figure { width: 100%; }
+}
 @media (max-width: 740px) {
-  .myopia, .salon-offer, .price-groups { grid-template-columns: minmax(0, 1fr); }
-  .salon-offer img { grid-row: 1; }
+  .catalog-links a { font-size: 15px; padding: 9px 13px; }
+  .salon-offer { grid-template-columns: minmax(0, 1fr); }
+  .salon-offer > div { display: contents; }
+  .salon-offer h2, .salon-offer p { margin-inline: 6%; }
+  .salon-offer h2 { margin-block: 24px 12px; font-size: clamp(24px, 5.8vw, 36px); }
+  .salon-offer h2 em { margin-bottom: 12px; }
+  .salon-offer img { grid-row: 3; mask-image: linear-gradient(transparent, black 12%, black 87%, transparent); }
+  .salon-offer .btn { grid-row: 4; justify-self: start; margin: 0 6% 22px; }
+  .price-groups > div { padding: 22px clamp(14px, 4.5vw, 26px) 14px; }
+  .price-groups dl > div { gap: 8px; }
+  .price-groups dt { overflow-wrap: anywhere; }
+  .price-heading, .catalog-heading { margin-bottom: 22px; }
+  .lens-detail summary::after { width: 30px; height: 30px; }
 }
 .salon-benefits h2 em { display: inline-block; }
 .salon-benefits dl {
