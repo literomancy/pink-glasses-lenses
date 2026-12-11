@@ -296,3 +296,38 @@ banners.forEach(banner => { banner.hidden = false; });
 slider.classList.add('is-ready');
 slider.querySelector('.banner-controls').hidden = false;
 setBannerPlaying(bannerPlaying);
+
+// Reveal the repaired pair as the centre of the photo crosses the viewport.
+const repairDemo = document.querySelector('.repair-demo');
+if (repairDemo) {
+  let frame = 0;
+  const updateRepair = () => {
+    frame = 0;
+    const rect = repairDemo.getBoundingClientRect();
+    const centre = (rect.top + rect.height / 2) / window.innerHeight;
+    const progress = Math.min(1, Math.max(0, (.77 - centre) / .44));
+    repairDemo.style.setProperty('--progress', progress);
+    repairDemo.style.setProperty('--edge', (progress * 112 - 6) + '%');
+  };
+  const scheduleRepair = () => {
+    if (!frame) frame = requestAnimationFrame(updateRepair);
+  };
+  const visibility = new IntersectionObserver(([entry]) => {
+    window.removeEventListener('scroll', scheduleRepair);
+    window.removeEventListener('resize', scheduleRepair);
+    if (entry.isIntersecting && !reducedMotion.matches) {
+      window.addEventListener('scroll', scheduleRepair, { passive: true });
+      window.addEventListener('resize', scheduleRepair);
+      scheduleRepair();
+    }
+  }, { rootMargin: '150px' });
+  const syncRepair = () => {
+    visibility.disconnect();
+    window.removeEventListener('scroll', scheduleRepair);
+    window.removeEventListener('resize', scheduleRepair);
+    repairDemo.classList.toggle('is-scrolling', !reducedMotion.matches);
+    if (!reducedMotion.matches) visibility.observe(repairDemo);
+  };
+  reducedMotion.addEventListener('change', syncRepair);
+  syncRepair();
+}
