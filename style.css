@@ -972,12 +972,16 @@ button.secondary[data-request] { padding: 0; }
   column-gap: clamp(20px, 3vw, 46px);
 }
 .service-links a {
-  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 12px;
   padding: 18px 4px; border-bottom: 1px solid var(--rule);
   font-size: clamp(17px, 1.6vw, 24px); letter-spacing: -.035em;
 }
 .service-links a:hover, .service-links a:focus-visible { color: var(--wine); background: #f7eeed; }
-.service-links svg { color: var(--wine); flex: none; }
+.service-links svg { color: var(--wine); }
+.service-icon {
+  width: 28px; height: 28px; fill: none; stroke: currentColor;
+  stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round;
+}
 
 .lens-guide { display: block; }
 .guide-intro { margin-bottom: var(--heading-gap); }
