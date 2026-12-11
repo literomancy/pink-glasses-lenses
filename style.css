@@ -418,19 +418,58 @@ body:has(.product-sheet[open]) { overflow: hidden; }
   .visit-steps li { grid-template-columns: 1fr; gap: 18px; }
 }
 
-.welcome-offer { position: relative; isolation: isolate; display: grid; grid-template-columns: 1fr 1fr; background: #f0dadd; border-radius: 8px; overflow: hidden; margin-top: clamp(16px, 2vw, 28px); }
-.welcome-copy { padding: clamp(28px,4.4vw,70px); align-self: center; }
-.welcome-copy h2 { font: 540 clamp(24px,2.4vw,40px)/1.12 system-ui,sans-serif; letter-spacing: -.055em; }
-.welcome-copy h2 span { display: block; color: var(--wine); font: italic 500 clamp(82px,9vw,148px)/.94 Georgia,serif; letter-spacing: -.08em; margin-bottom: 12px; }
-.welcome-copy p { max-width: 37ch; margin-top: 16px; }
-.welcome-photo {
-  position: absolute; top: 50%; left: 0; z-index: -1; display: block; width: 100%;
-  transform: translate(-2.25%, -50%);
-  mask-image: linear-gradient(to bottom, transparent, black 8%, black 92%, transparent),
-              linear-gradient(to right, black 97%, transparent);
-  mask-composite: intersect;
+.myopia, .salon-offer {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center; gap: clamp(24px, 4vw, 64px);
 }
-.welcome-photo img { display: block; width: 100%; height: auto; }
+.myopia-copy > p { max-width: 54ch; }
+.myopia-copy > h2 { margin-bottom: clamp(14px, 2vw, 24px); }
+.myopia-copy > p + p { margin-top: 14px; }
+.myopia img, .salon-offer img {
+  display: block; width: 100%; height: auto; border-radius: 12px;
+  border: 1px solid var(--photo-border);
+}
+.myopia figcaption { margin-top: 8px; color: #65585d; font-size: 13px; }
+.salon-offer {
+  margin-top: clamp(24px, 4vw, 48px); padding: clamp(20px, 4vw, 56px);
+  background: #fce1c4; border-radius: 12px;
+}
+.salon-offer h2 { font-size: clamp(38px, 4.6vw, 70px); margin-bottom: 14px; }
+.salon-offer h2 em, .price-groups dd { white-space: nowrap; }
+.salon-offer .btn, .myopia .btn { margin-top: 20px; }
+.salon-prices, .lens-guide { margin-top: clamp(32px, 5vw, 68px); }
+.salon-prices > h2, .lens-guide > h2 { margin-bottom: clamp(16px, 3vw, 34px); }
+.price-groups {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(20px, 4vw, 64px);
+}
+.price-groups h3, .lens-detail summary {
+  font: 650 clamp(19px, 2vw, 26px)/1.2 system-ui,sans-serif;
+  letter-spacing: -.025em;
+}
+.price-groups dl { margin: 12px 0 0; }
+.price-groups dl + h3 { margin-top: 24px; }
+.price-groups dl > div {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline;
+  gap: 16px; padding-block: 10px; border-bottom: 1px solid var(--rule);
+}
+.price-groups dd { margin: 0; font-variant-numeric: tabular-nums; }
+.price-source { margin-top: 16px; color: #65585d; font-size: 14px; }
+.price-groups a, .price-source a, .product-section-link, #services p a {
+  text-decoration: underline; text-underline-offset: .18em;
+}
+.lens-guide > p, .lens-detail p { max-width: 66ch; }
+.lens-guide > p { margin-bottom: 18px; }
+.lens-detail { padding-block: 14px; border-block-end: 1px solid var(--rule); }
+.lens-detail:first-of-type { border-block-start: 1px solid var(--rule); }
+.myopia .lens-detail { margin-top: 18px; }
+.lens-detail summary { cursor: pointer; }
+.lens-detail p { margin-top: 12px; }
+.product-sheet .product-section-link { display: inline-block; margin-top: 12px; }
+@media (max-width: 740px) {
+  .myopia, .salon-offer, .price-groups { grid-template-columns: minmax(0, 1fr); }
+  .salon-offer img { grid-row: 1; }
+}
 .salon-benefits h2 em { display: inline-block; }
 .salon-benefits dl {
   display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -639,7 +678,7 @@ button.secondary[data-request] { padding: 0; }
 }
 /* A single frame around each photo or composite block. */
 .visit-steps img, .product-sheet, .viewer-image,
-.welcome-offer, .visit-panels {
+.visit-panels {
   border: 1px solid var(--photo-border);
 }
 .visit-steps img { border-radius: 12px; }
@@ -736,10 +775,6 @@ button.secondary[data-request] { padding: 0; }
   .brands h3, .documents h4 { font: 600 15px/1.4 system-ui,sans-serif; letter-spacing: normal; }
   .documents a { min-height: 70px; }
 
-  .welcome-offer { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .welcome-copy { padding: clamp(24px, 4vw, 48px); }
-  .welcome-copy h2 { font-size: clamp(24px, 3.2vw, 36px); }
-
   .guestbook { padding-block: var(--chapter-gap); }
   .review-track {
     grid-auto-columns: min(82%, 440px); gap: 14px; margin-block: 24px 0;
@@ -809,20 +844,7 @@ button.secondary[data-request] { padding: 0; }
     font-size: clamp(20px, 5vw, 28px); overflow-wrap: anywhere;
   }
   .gallery-card i { width: 27px; height: 27px; }
-  .visit-layout, .welcome-offer { grid-template-columns: minmax(0, 1fr); }
-  .welcome-copy {
-    display: grid; grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: auto auto minmax(0, 1fr) auto; gap: 14px;
-    min-height: max(503px, calc(var(--page-width) * 1.405));
-    padding: 22px 0 18px;
-  }
-  .welcome-copy > :not(.welcome-photo) { margin: 0 20px; }
-  .welcome-copy h2 span { font-size: clamp(86px, 24vw, 111px); line-height: .9; }
-  .welcome-photo {
-    inset: 0; transform: none; mask-image: none;
-  }
-  .welcome-photo img { height: 100%; object-fit: cover; object-position: left bottom; }
-  .welcome-copy .btn { grid-row: 4; justify-self: start; }
+  .visit-layout { grid-template-columns: minmax(0, 1fr); }
   .visit-photo { height: auto; aspect-ratio: 1.65; }
   .visit-info dl > div { display: grid; gap: 2px; }
   .visit-info dd a { display: inline-flex; align-items: center; min-height: 44px; }
@@ -855,10 +877,5 @@ button.secondary[data-request] { padding: 0; }
 @media (max-width: 360px) {
   header .brand { font-size: 18px; }
   footer .brand { font-size: 19px; }
-  .welcome-photo { background: #ecd3d5; }
-  .welcome-photo img {
-    position: absolute; inset: auto 0 0; height: auto;
-    mask-image: linear-gradient(to bottom, transparent, black 10px);
-  }
-  .welcome-copy .btn { padding-inline: 10px; font-size: 13.5px; white-space: nowrap; }
+
 }

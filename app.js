@@ -212,6 +212,11 @@ viewer.addEventListener('keydown', event => {
 document.querySelectorAll('.gallery-card').forEach(card => {
   const dialog = document.getElementById(card.getAttribute('aria-controls'));
   card.addEventListener('click', () => dialog.showModal());
+  dialog.querySelectorAll('.product-section-link').forEach(link => {
+    link.addEventListener('click', event => {
+      if (!event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) dialog.close();
+    });
+  });
 });
 
 const slider = document.querySelector('.banner-slider');
