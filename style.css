@@ -342,7 +342,7 @@ footer {
   .look-picker a span { white-space: normal; }
 }
 
-.salon-benefits h2, .specialist-profile > h2 {
+.service-index h2, .specialist-profile > h2 {
   margin-bottom: var(--heading-gap);
 }
 .gallery-wall {
@@ -559,33 +559,6 @@ body:has(.product-sheet[open]) { overflow: hidden; }
   .price-heading, .catalog-heading { margin-bottom: 22px; }
   .lens-detail summary::after { width: 30px; height: 30px; }
 }
-.salon-benefits h2 em { display: inline-block; }
-.salon-benefits dl {
-  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: clamp(12px, 1.5vw, 22px); margin: 0;
-}
-.salon-benefits dl > div {
-  --benefit-bg: #f7eeed;
-  display: flex; flex-direction: column; padding: clamp(20px, 2.7vw, 40px);
-  background: var(--benefit-bg); border: 1px solid #ebddde; border-radius: 12px;
-}
-.salon-benefits dl > div:nth-child(even) { --benefit-bg: #f5f0ea; }
-.salon-benefits dt { font: 570 clamp(22px, 2vw, 30px)/1.12 system-ui,sans-serif; letter-spacing: -.045em; }
-.salon-benefits dd { display: flex; flex-direction: column; flex: 1; margin: 10px 0 0; color: #604f57; }
-.salon-benefits dd a { width: fit-content; margin-top: auto; padding-top: 16px; color: var(--wine); text-decoration: underline; text-underline-offset: 4px; font-size: 14px; }
-.benefit-icon {
-  display: block; width: 43px; height: 43px; margin-bottom: 19px; color: var(--wine);
-  fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round;
-}
-@media (max-width: 900px) {
-  .salon-benefits dl { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-}
-@media (max-width: 560px) {
-  .salon-benefits dl { grid-template-columns: 1fr; }
-  .salon-benefits dl > div { position: relative; padding-inline-start: 72px; }
-  .benefit-icon { position: absolute; inset: 19px auto auto 19px; width: 34px; height: 34px; }
-}
-
 /* Banner art is exported separately from the live heading and controls. */
 .banner-slider {
   --banner-height: clamp(510px, 41vw, 720px);
@@ -845,9 +818,6 @@ button.secondary[data-request] { padding: 0; }
 
   aside { font-size: 16px; }
 
-  .salon-benefits dl { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
-  .salon-benefits dt { font-size: clamp(23px, 3.1vw, 30px); }
-  .salon-benefits dd a { display: inline-flex; align-items: center; min-height: 44px; padding: 10px 0 0; font-size: 16px; }
   .section-heading { display: grid; gap: 12px; }
   .section-heading p { max-width: 50ch; }
   .visit-steps li { gap: clamp(26px, 4vw, 46px); }
@@ -973,8 +943,6 @@ button.secondary[data-request] { padding: 0; }
 }
 
 @media (max-width: 560px) {
-  .salon-benefits dl { grid-template-columns: minmax(0, 1fr); }
-  .salon-benefits dl > div { padding-inline-start: 66px; }
   .ratings { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); width: 100%; }
   .rating { padding: 12px; font-size: 15px; }
   .rating b { font-size: 14px; letter-spacing: 1px; }
@@ -997,3 +965,43 @@ button.secondary[data-request] { padding: 0; }
 }
 .documents .document-title:hover { background: #f4e5eb; }
 .document-title small { color: #65585d; letter-spacing: normal; font-weight: 400; }
+
+.service-links {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  column-gap: clamp(20px, 3vw, 46px);
+}
+.service-links a {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 18px 4px; border-bottom: 1px solid var(--rule);
+  font-size: clamp(17px, 1.6vw, 24px); letter-spacing: -.035em;
+}
+.service-links a:hover, .service-links a:focus-visible { color: var(--wine); background: #f7eeed; }
+.service-links svg { color: var(--wine); flex: none; }
+
+.lens-guide { display: block; }
+.guide-intro { margin-bottom: var(--heading-gap); }
+.guide-intro p { max-width: 65ch; }
+.guide-options { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; align-items: start; }
+.guide-options .lens-detail { border: 0; }
+.guide-options summary {
+  display: grid; grid-template-columns: 1fr auto; gap: 14px 8px; align-items: start;
+  padding: 0 0 14px; border-bottom: 1px solid var(--rule); font-size: clamp(18px, 1.5vw, 23px);
+}
+.guide-options summary img { grid-column: 1 / -1; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 10px; }
+.guide-options summary span { align-self: center; }
+.guide-options .lens-detail p:first-of-type { margin-top: 14px; }
+.visit-detail summary, .documents summary { font-size: clamp(16px, 1.3vw, 20px); }
+details.documents { display: block; padding-block: 0; }
+details.documents[open] > div { margin-bottom: 18px; }
+
+@media (max-width: 960px) {
+  .service-links, .guide-options { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 600px) {
+  .service-links, .guide-options { grid-template-columns: 1fr; }
+  .service-links a { padding-block: 12px; }
+  .guide-options { gap: 0; }
+  .guide-options summary { grid-template-columns: 86px 1fr auto; align-items: center; gap: 12px; padding-block: 12px; }
+  .guide-options summary img { grid-column: auto; }
+}
