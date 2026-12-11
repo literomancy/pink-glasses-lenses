@@ -418,6 +418,19 @@ body:has(.product-sheet[open]) { overflow: hidden; }
   .visit-steps li { grid-template-columns: 1fr; gap: 18px; }
 }
 
+.welcome-offer { position: relative; isolation: isolate; display: grid; grid-template-columns: 1fr 1fr; background: #f0dadd; border-radius: 8px; overflow: hidden; margin-top: clamp(16px, 2vw, 28px); }
+.welcome-copy { padding: clamp(28px,4.4vw,70px); align-self: center; }
+.welcome-copy h2 { font: 540 clamp(24px,2.4vw,40px)/1.12 system-ui,sans-serif; letter-spacing: -.055em; }
+.welcome-copy h2 span { display: block; color: var(--wine); font: italic 500 clamp(82px,9vw,148px)/.94 Georgia,serif; letter-spacing: -.08em; margin-bottom: 12px; }
+.welcome-copy p { max-width: 37ch; margin-top: 16px; }
+.welcome-photo {
+  position: absolute; top: 50%; left: 0; z-index: -1; display: block; width: 100%;
+  transform: translate(-2.25%, -50%);
+  mask-image: linear-gradient(to bottom, transparent, black 8%, black 92%, transparent),
+              linear-gradient(to right, black 97%, transparent);
+  mask-composite: intersect;
+}
+.welcome-photo img { display: block; width: 100%; height: auto; }
 .myopia, .salon-offer {
   display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   align-items: center; gap: clamp(24px, 4vw, 64px);
@@ -678,7 +691,7 @@ button.secondary[data-request] { padding: 0; }
 }
 /* A single frame around each photo or composite block. */
 .visit-steps img, .product-sheet, .viewer-image,
-.visit-panels {
+.welcome-offer, .visit-panels {
   border: 1px solid var(--photo-border);
 }
 .visit-steps img { border-radius: 12px; }
@@ -775,6 +788,10 @@ button.secondary[data-request] { padding: 0; }
   .brands h3, .documents h4 { font: 600 15px/1.4 system-ui,sans-serif; letter-spacing: normal; }
   .documents a { min-height: 70px; }
 
+  .welcome-offer { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .welcome-copy { padding: clamp(24px, 4vw, 48px); }
+  .welcome-copy h2 { font-size: clamp(24px, 3.2vw, 36px); }
+
   .guestbook { padding-block: var(--chapter-gap); }
   .review-track {
     grid-auto-columns: min(82%, 440px); gap: 14px; margin-block: 24px 0;
@@ -844,7 +861,20 @@ button.secondary[data-request] { padding: 0; }
     font-size: clamp(20px, 5vw, 28px); overflow-wrap: anywhere;
   }
   .gallery-card i { width: 27px; height: 27px; }
-  .visit-layout { grid-template-columns: minmax(0, 1fr); }
+  .visit-layout, .welcome-offer { grid-template-columns: minmax(0, 1fr); }
+  .welcome-copy {
+    display: grid; grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto auto minmax(0, 1fr) auto; gap: 14px;
+    min-height: max(503px, calc(var(--page-width) * 1.405));
+    padding: 22px 0 18px;
+  }
+  .welcome-copy > :not(.welcome-photo) { margin: 0 20px; }
+  .welcome-copy h2 span { font-size: clamp(86px, 24vw, 111px); line-height: .9; }
+  .welcome-photo {
+    inset: 0; transform: none; mask-image: none;
+  }
+  .welcome-photo img { height: 100%; object-fit: cover; object-position: left bottom; }
+  .welcome-copy .btn { grid-row: 4; justify-self: start; }
   .visit-photo { height: auto; aspect-ratio: 1.65; }
   .visit-info dl > div { display: grid; gap: 2px; }
   .visit-info dd a { display: inline-flex; align-items: center; min-height: 44px; }
@@ -877,5 +907,10 @@ button.secondary[data-request] { padding: 0; }
 @media (max-width: 360px) {
   header .brand { font-size: 18px; }
   footer .brand { font-size: 19px; }
-
+  .welcome-photo { background: #ecd3d5; }
+  .welcome-photo img {
+    position: absolute; inset: auto 0 0; height: auto;
+    mask-image: linear-gradient(to bottom, transparent, black 10px);
+  }
+  .welcome-copy .btn { padding-inline: 10px; font-size: 13.5px; white-space: nowrap; }
 }
