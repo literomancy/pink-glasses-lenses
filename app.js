@@ -214,7 +214,10 @@ document.querySelectorAll('.gallery-card').forEach(card => {
   card.addEventListener('click', () => dialog.showModal());
   dialog.querySelectorAll('.product-section-link').forEach(link => {
     link.addEventListener('click', event => {
-      if (!event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) dialog.close();
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      dialog.close();
+      const target = document.getElementById(link.hash.slice(1));
+      if (target instanceof HTMLDetailsElement) target.open = true;
     });
   });
 });

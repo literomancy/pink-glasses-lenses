@@ -438,11 +438,12 @@ body:has(.product-sheet[open]) { overflow: hidden; }
 .myopia-copy > p { max-width: 54ch; }
 .myopia-copy > h2 { margin-bottom: clamp(14px, 2vw, 24px); }
 .myopia-copy > p + p { margin-top: 14px; }
-.myopia img, .salon-offer img {
+.myopia figure > img, .salon-offer img {
   display: block; width: 100%; height: auto; border-radius: 12px;
   border: 1px solid var(--photo-border);
 }
-.myopia figcaption { margin-top: 8px; color: #65585d; font-size: 13px; }
+.myopia figcaption img { width: 104px; height: auto; }
+.myopia figcaption { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 16px; padding: 12px 16px; background: white; border-radius: 10px; margin-top: 8px; color: #65585d; font-size: 13px; }
 .salon-offer {
   margin-top: clamp(24px, 4vw, 48px); padding: clamp(20px, 4vw, 56px);
   background: #fce1c4; border-radius: 12px;
@@ -467,7 +468,8 @@ body:has(.product-sheet[open]) { overflow: hidden; }
   gap: 16px; padding-block: 10px; border-bottom: 1px solid var(--rule);
 }
 .price-groups dd { margin: 0; font-variant-numeric: tabular-nums; }
-.price-source { margin-top: 16px; color: #65585d; font-size: 14px; }
+.visit-address p + p { margin-top: 10px; }
+.price-source { margin-block: 16px 24px; color: #65585d; font-size: 14px; }
 .price-groups a, .price-source a, .product-section-link, #services p a {
   text-decoration: underline; text-underline-offset: .18em;
 }
