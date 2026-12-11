@@ -990,3 +990,10 @@ button.secondary[data-request] { padding: 0; }
   }
   .welcome-copy .btn { padding-inline: 10px; font-size: 13.5px; white-space: nowrap; }
 }
+
+.documents .document-title {
+  align-content: center; gap: 6px; height: 100%; padding: 12px;
+  text-align: center; background: #f6eeed; font-size: 15px; line-height: 1.25;
+}
+.documents .document-title:hover { background: #f4e5eb; }
+.document-title small { color: #65585d; letter-spacing: normal; font-weight: 400; }

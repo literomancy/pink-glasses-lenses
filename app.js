@@ -175,7 +175,7 @@ new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; }).obser
 measure();
 requestAnimationFrame(animate);
 
-const certificates = [...document.querySelectorAll('.documents a')];
+const certificates = [...document.querySelectorAll('#certificates a')];
 const viewer = document.querySelector('.certificate-viewer');
 const viewerImage = viewer.querySelector('.viewer-image');
 let certificateIndex = 0;
@@ -183,9 +183,9 @@ let certificateIndex = 0;
 function showCertificate(index) {
   certificateIndex = (index + certificates.length) % certificates.length;
   const link = certificates[certificateIndex];
-  const name = link.querySelector('img').alt;
+  const name = link.dataset.title || link.querySelector('img').alt;
   viewerImage.src = link.href;
-  viewerImage.alt = 'Сертификат ' + name;
+  viewerImage.alt = name;
   viewer.querySelector('.viewer-heading strong').textContent = name;
   viewer.querySelector('.viewer-nav span').textContent = (certificateIndex + 1) + ' из ' + certificates.length;
 }
