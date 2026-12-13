@@ -1,6 +1,8 @@
 const requestSheet = document.getElementById('request-sheet');
 const requestForm = document.getElementById('request-form');
 const requestStatus = document.getElementById('request-status');
+const requestError = document.getElementById('request-error');
+let requestSending = false;
 const phoneLayout = matchMedia('(max-width: 740px)');
 const compactLayout = matchMedia('(max-width: 1200px)');
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
@@ -9,6 +11,7 @@ document.querySelectorAll('[data-request]').forEach(button => {
     event.preventDefault();
     requestForm.hidden = false;
     requestStatus.hidden = true;
+    if (!requestSending) requestError.hidden = true;
     requestSheet.showModal();
     if (!phoneLayout.matches) requestForm.elements.name.focus();
   });
@@ -38,8 +41,9 @@ requestSheet.addEventListener('click', event => {
   }
 });
 requestForm.elements.phone.addEventListener('input', event => event.target.setCustomValidity(''));
-requestForm.addEventListener('submit', event => {
+requestForm.addEventListener('submit', async event => {
   event.preventDefault();
+  if (requestSending || !requestForm.reportValidity()) return;
   const phone = requestForm.elements.phone;
   const digits = phone.value.replace(/\D/g, '');
   if (digits.length < 7 || digits.length > 15 || !/^[+\d\s().-]+$/.test(phone.value)) {
@@ -47,10 +51,49 @@ requestForm.addEventListener('submit', event => {
     phone.reportValidity();
     return;
   }
-  requestForm.reset();
-  requestForm.hidden = true;
-  requestStatus.hidden = false;
-  requestStatus.focus();
+  if (requestForm.elements._honey.value) return;
+
+  const data = new FormData(requestForm);
+  if (!data.get('email').trim()) data.delete('email');
+  data.set('Страница', location.href);
+  const fields = requestForm.querySelector('fieldset');
+  const submit = requestForm.querySelector('[type="submit"]');
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 25000);
+
+  requestSending = true;
+  fields.disabled = true;
+  submit.textContent = 'Отправляем…';
+  requestForm.setAttribute('aria-busy', 'true');
+  requestError.hidden = true;
+
+  try {
+    const endpoint = requestForm.action.replace('formsubmit.co/', 'formsubmit.co/ajax/');
+    const response = await fetch(endpoint, {
+      method: 'POST',
+      body: data,
+      headers: { Accept: 'application/json' },
+      signal: controller.signal,
+    });
+    const result = await response.json();
+    if (!response.ok || (result.success !== true && result.success !== 'true')) {
+      throw new Error('Submission was not confirmed');
+    }
+    requestForm.reset();
+    requestForm.hidden = true;
+    requestStatus.hidden = false;
+    if (requestSheet.open) requestStatus.focus();
+  } catch {
+    requestError.textContent = 'Не удалось подтвердить отправку. Попробуйте ещё раз или позвоните в салон по номеру +7 495 780-63-64.';
+    requestError.hidden = false;
+    if (requestSheet.open) requestError.focus();
+  } finally {
+    clearTimeout(timeout);
+    requestSending = false;
+    fields.disabled = false;
+    submit.textContent = 'Оставить заявку';
+    requestForm.removeAttribute('aria-busy');
+  }
 });
 
 const navigation = document.getElementById('navigation');
@@ -175,7 +218,7 @@ new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; }).obser
 measure();
 requestAnimationFrame(animate);
 
-const certificates = [...document.querySelectorAll('#certificates a')];
+let certificates = [];
 const viewer = document.querySelector('.certificate-viewer');
 const viewerImage = viewer.querySelector('.viewer-image');
 let certificateIndex = 0;
@@ -188,14 +231,19 @@ function showCertificate(index) {
   viewerImage.alt = name;
   viewer.querySelector('.viewer-heading strong').textContent = name;
   viewer.querySelector('.viewer-nav span').textContent = (certificateIndex + 1) + ' из ' + certificates.length;
+  viewer.querySelector('.viewer-nav').hidden = certificates.length < 2;
 }
 
-certificates.forEach((link, index) => {
-  link.addEventListener('click', event => {
-    if (!viewer.showModal || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-    event.preventDefault();
-    showCertificate(index);
-    viewer.showModal();
+document.querySelectorAll('.documents').forEach(group => {
+  const links = [...group.querySelectorAll('a[href$=".webp"]')];
+  links.forEach((link, index) => {
+    link.addEventListener('click', event => {
+      if (!viewer.showModal || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      certificates = links;
+      showCertificate(index);
+      viewer.showModal();
+    });
   });
 });
 viewer.querySelector('.viewer-close').addEventListener('click', () => viewer.close());
@@ -253,7 +301,7 @@ function scheduleBanner() {
     bannerTimer = setTimeout(() => {
       showBanner((bannerIndex + 1) % banners.length);
       scheduleBanner();
-    }, 7000);
+    }, 5000);
   }
 }
 function setBannerPlaying(value) {
@@ -297,37 +345,44 @@ slider.classList.add('is-ready');
 slider.querySelector('.banner-controls').hidden = false;
 setBannerPlaying(bannerPlaying);
 
-// Reveal the repaired pair as the centre of the photo crosses the viewport.
-const repairDemo = document.querySelector('.repair-demo');
-if (repairDemo) {
-  let frame = 0;
-  const updateRepair = () => {
-    frame = 0;
-    const rect = repairDemo.getBoundingClientRect();
-    const centre = (rect.top + rect.height / 2) / window.innerHeight;
-    const progress = Math.min(1, Math.max(0, (.77 - centre) / .44));
-    repairDemo.style.setProperty('--progress', progress);
-    repairDemo.style.setProperty('--edge', (progress * 112 - 6) + '%');
+// Keep the content mounted until the closing animation has finished.
+document.querySelectorAll('details.lens-detail').forEach(details => {
+  const summary = details.querySelector(':scope > summary');
+  let animation;
+  let expanded = details.open;
+
+  const finish = () => {
+    details.open = expanded;
+    details.classList.remove('is-animating', 'is-collapsing');
+    animation?.cancel();
+    animation = undefined;
   };
-  const scheduleRepair = () => {
-    if (!frame) frame = requestAnimationFrame(updateRepair);
-  };
-  const visibility = new IntersectionObserver(([entry]) => {
-    window.removeEventListener('scroll', scheduleRepair);
-    window.removeEventListener('resize', scheduleRepair);
-    if (entry.isIntersecting && !reducedMotion.matches) {
-      window.addEventListener('scroll', scheduleRepair, { passive: true });
-      window.addEventListener('resize', scheduleRepair);
-      scheduleRepair();
-    }
-  }, { rootMargin: '150px' });
-  const syncRepair = () => {
-    visibility.disconnect();
-    window.removeEventListener('scroll', scheduleRepair);
-    window.removeEventListener('resize', scheduleRepair);
-    repairDemo.classList.toggle('is-scrolling', !reducedMotion.matches);
-    if (!reducedMotion.matches) visibility.observe(repairDemo);
-  };
-  reducedMotion.addEventListener('change', syncRepair);
-  syncRepair();
-}
+
+  summary.addEventListener('click', event => {
+    if (reducedMotion.matches) return;
+    event.preventDefault();
+
+    const startHeight = details.getBoundingClientRect().height;
+    expanded = animation ? !expanded : !details.open;
+    animation?.cancel();
+
+    details.open = expanded;
+    const endHeight = details.getBoundingClientRect().height;
+    details.open = true;
+    details.classList.add('is-animating');
+    details.classList.toggle('is-collapsing', !expanded);
+
+    animation = details.animate(
+      [{ height: startHeight + 'px' }, { height: endHeight + 'px' }],
+      { duration: 300, easing: 'cubic-bezier(.22, 1, .36, 1)' }
+    );
+    animation.onfinish = finish;
+  });
+
+  window.addEventListener('resize', () => {
+    if (animation) finish();
+  });
+  reducedMotion.addEventListener('change', () => {
+    if (animation) finish();
+  });
+});
