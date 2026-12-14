@@ -8,7 +8,7 @@
 <title>Розовые очки&nbsp;— салон оптики в&nbsp;Москве</title>
 <link rel="icon" href="favicon.svg?v=2" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=2">
-<link rel="stylesheet" href="style.css?v=119">
+<link rel="stylesheet" href="style.css?v=120">
 </head>
 <body>
 <svg class="icon-definitions" xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true">
@@ -404,10 +404,34 @@
     </li>
   </ul>
 </section>
-<dialog class="certificate-viewer" aria-label="Просмотр документов">
-  <div class="viewer-heading"><strong aria-live="polite"></strong><button type="button" class="viewer-close" autofocus>Закрыть ×</button></div>
-  <img class="viewer-image" alt="">
-  <div class="viewer-nav"><button type="button" data-step="-1" aria-label="Предыдущий документ"><svg class="icon-arrow icon-arrow--left" width="16" height="16" aria-hidden="true" focusable="false"><use href="#arrow-straight"/></svg></button><span></span><button type="button" data-step="1" aria-label="Следующий документ"><svg class="icon-arrow" width="16" height="16" aria-hidden="true" focusable="false"><use href="#arrow-straight"/></svg></button></div>
+<dialog class="certificate-viewer" aria-labelledby="viewer-title" aria-describedby="viewer-help">
+  <div class="viewer-heading">
+    <div class="viewer-caption"><span class="viewer-owner"></span><strong id="viewer-title"></strong></div>
+    <div class="viewer-heading-actions">
+      <a class="viewer-save viewer-icon" download aria-label="Скачать документ" title="Скачать документ"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg></a>
+      <button type="button" class="viewer-close viewer-icon" aria-label="Закрыть просмотр" title="Закрыть" autofocus><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+    </div>
+  </div>
+  <div class="viewer-stage" tabindex="0" aria-label="Документ. Двойное нажатие увеличивает изображение">
+    <div class="viewer-document" hidden><img class="viewer-image" alt="" draggable="false"></div>
+    <div class="viewer-loading" role="status"><span class="viewer-spinner" aria-hidden="true"></span>Загружаем документ…</div>
+    <div class="viewer-error" role="alert" hidden><strong>Не удалось загрузить документ</strong><p>Проверьте соединение и попробуйте ещё раз.</p><button type="button" class="viewer-retry">Повторить</button></div>
+  </div>
+  <div class="viewer-footer">
+    <div class="viewer-toolbar">
+      <div class="viewer-zoom" role="group" aria-label="Масштаб документа">
+        <button type="button" class="viewer-icon" data-zoom="out" aria-label="Уменьшить"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 12h14"/></svg></button>
+        <button type="button" class="viewer-reset" data-zoom="reset" aria-label="Показать документ целиком" title="Показать целиком">100%</button>
+        <button type="button" class="viewer-icon" data-zoom="in" aria-label="Увеличить"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></button>
+      </div>
+      <div class="viewer-nav" role="group" aria-label="Переключение документов">
+        <button type="button" class="viewer-icon" data-step="-1" aria-label="Предыдущий документ"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m14 5-7 7 7 7"/></svg></button>
+        <span aria-live="polite" aria-atomic="true"></span>
+        <button type="button" class="viewer-icon" data-step="1" aria-label="Следующий документ"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m10 5 7 7-7 7"/></svg></button>
+      </div>
+    </div>
+    <p id="viewer-help"><span class="viewer-help-touch">Листайте свайпом · Увеличивайте двумя пальцами</span><span class="viewer-help-desktop">Двойной щелчок — увеличить · ← → — листать · Esc — закрыть</span></p>
+  </div>
 </dialog>
 <section class="guestbook" id="reviews">
   <div class="guestbook-heading"><div><h2>Салон глазами<br><em>наших гостей</em></h2><p>О&nbsp;проверке зрения, выборе оправы и&nbsp;встречах в&nbsp;салоне.</p></div>
@@ -466,7 +490,7 @@
   <span class="brand">Розовые очки</span>
   <a class="back-to-top" href="#">Наверх <span aria-hidden="true"><svg class="icon-arrow icon-arrow--up" width="16" height="16" aria-hidden="true" focusable="false"><use href="#arrow-straight"/></svg></span></a>
 </footer>
-<script src="app.js?v=27">
+<script src="app.js?v=28">
 </script>
 </body>
 </html>

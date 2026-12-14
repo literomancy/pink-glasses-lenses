@@ -221,17 +221,107 @@ requestAnimationFrame(animate);
 let certificates = [];
 const viewer = document.querySelector('.certificate-viewer');
 const viewerImage = viewer.querySelector('.viewer-image');
+const viewerDocument = viewer.querySelector('.viewer-document');
+const viewerStage = viewer.querySelector('.viewer-stage');
+const viewerLoading = viewer.querySelector('.viewer-loading');
+const viewerError = viewer.querySelector('.viewer-error');
+const viewerReset = viewer.querySelector('.viewer-reset');
 let certificateIndex = 0;
+let viewerScale = 1;
+let viewerX = 0;
+let viewerY = 0;
+let viewerWidth = 0;
+let viewerHeight = 0;
+let viewerNaturalWidth = 0;
+let viewerNaturalHeight = 0;
+let viewerLoadId = 0;
+let viewerOpener;
+let viewerScroll;
+let viewerBodyStyle;
+let viewerGesture;
+let viewerLastTap;
+const viewerPointers = new Map();
+const viewerZoomButtons = [...viewer.querySelectorAll('[data-zoom]')];
 
+function renderViewer() {
+  const limitX = Math.max(0, (viewerWidth * viewerScale - viewerStage.clientWidth) / 2);
+  const limitY = Math.max(0, (viewerHeight * viewerScale - viewerStage.clientHeight) / 2);
+  viewerX = Math.max(-limitX, Math.min(limitX, viewerX));
+  viewerY = Math.max(-limitY, Math.min(limitY, viewerY));
+  viewerDocument.style.transform = `translate(-50%, -50%) translate(${viewerX}px, ${viewerY}px) scale(${viewerScale})`;
+  viewerStage.classList.toggle('is-zoomed', viewerScale > 1);
+  viewerReset.textContent = Math.round(viewerScale * 100) + '%';
+  viewerZoomButtons.forEach(button => {
+    button.disabled = !viewerNaturalWidth ||
+      (button.dataset.zoom === 'out' && viewerScale <= 1) ||
+      (button.dataset.zoom === 'in' && viewerScale >= 4);
+  });
+}
+function fitViewer() {
+  if (!viewer.open || !viewerNaturalWidth) return;
+  const room = 24;
+  const fit = Math.min((viewerStage.clientWidth - room) / viewerNaturalWidth,
+    (viewerStage.clientHeight - room) / viewerNaturalHeight, 1);
+  viewerWidth = Math.max(1, viewerNaturalWidth * fit);
+  viewerHeight = Math.max(1, viewerNaturalHeight * fit);
+  viewerDocument.style.width = viewerWidth + 'px';
+  viewerDocument.style.height = viewerHeight + 'px';
+  renderViewer();
+}
+function zoomViewer(scale, anchor = { x: 0, y: 0 }) {
+  if (!viewerNaturalWidth) return;
+  const next = Math.max(1, Math.min(4, scale));
+  viewerX = anchor.x - (anchor.x - viewerX) * next / viewerScale;
+  viewerY = anchor.y - (anchor.y - viewerY) * next / viewerScale;
+  viewerScale = next;
+  renderViewer();
+}
+function resetViewerGesture() {
+  viewerPointers.clear();
+  viewerGesture = undefined;
+  viewerLastTap = undefined;
+  viewerStage.classList.remove('is-dragging');
+}
 function showCertificate(index) {
+  if (!certificates.length) return;
+  resetViewerGesture();
   certificateIndex = (index + certificates.length) % certificates.length;
   const link = certificates[certificateIndex];
-  const name = link.dataset.title || link.querySelector('img').alt;
-  viewerImage.src = link.href;
+  const name = link.dataset.title || link.textContent.trim();
+  viewerScale = 1;
+  viewerX = viewerY = 0;
+  viewerNaturalWidth = viewerNaturalHeight = 0;
+  viewerDocument.hidden = true;
+  viewerLoading.hidden = false;
+  viewerError.hidden = true;
+  viewerStage.setAttribute('aria-busy', 'true');
   viewerImage.alt = name;
-  viewer.querySelector('.viewer-heading strong').textContent = name;
+  viewer.querySelector('#viewer-title').textContent = name;
+  viewer.querySelector('#viewer-title').title = name;
+  viewer.querySelector('.viewer-owner').textContent = link.closest('li').querySelector('h3').textContent;
+  viewer.querySelector('.viewer-save').href = link.href;
   viewer.querySelector('.viewer-nav span').textContent = (certificateIndex + 1) + ' из ' + certificates.length;
   viewer.querySelector('.viewer-nav').hidden = certificates.length < 2;
+  renderViewer();
+  const loadId = ++viewerLoadId;
+  const image = new Image();
+  image.onload = () => {
+    if (loadId !== viewerLoadId || !viewer.open) return;
+    viewerNaturalWidth = image.naturalWidth;
+    viewerNaturalHeight = image.naturalHeight;
+    viewerImage.src = image.src;
+    viewerLoading.hidden = true;
+    viewerDocument.hidden = false;
+    viewerStage.setAttribute('aria-busy', 'false');
+    fitViewer();
+  };
+  image.onerror = () => {
+    if (loadId !== viewerLoadId || !viewer.open) return;
+    viewerLoading.hidden = true;
+    viewerError.hidden = false;
+    viewerStage.setAttribute('aria-busy', 'false');
+  };
+  image.src = link.href;
 }
 
 document.querySelectorAll('.documents').forEach(group => {
@@ -241,21 +331,124 @@ document.querySelectorAll('.documents').forEach(group => {
       if (!viewer.showModal || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       event.preventDefault();
       certificates = links;
-      showCertificate(index);
+      viewerOpener = link;
+      viewerScroll = window.scrollY;
+      viewerBodyStyle = { position: document.body.style.position, top: document.body.style.top, width: document.body.style.width };
       viewer.showModal();
+      Object.assign(document.body.style, { position: 'fixed', top: -viewerScroll + 'px', width: '100%' });
+      showCertificate(index);
     });
   });
 });
 viewer.querySelector('.viewer-close').addEventListener('click', () => viewer.close());
+viewer.addEventListener('close', () => {
+  ++viewerLoadId;
+  resetViewerGesture();
+  if (viewerBodyStyle) Object.assign(document.body.style, viewerBodyStyle);
+  window.scrollTo({ top: viewerScroll, behavior: 'instant' });
+  viewerOpener?.focus({ preventScroll: true });
+});
+viewer.addEventListener('click', event => {
+  if (event.target !== viewer) return;
+  const rect = viewer.getBoundingClientRect();
+  if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) viewer.close();
+});
+viewer.querySelector('.viewer-retry').addEventListener('click', () => showCertificate(certificateIndex));
 viewer.querySelectorAll('[data-step]').forEach(button => {
   button.addEventListener('click', () => showCertificate(certificateIndex + Number(button.dataset.step)));
+});
+viewerZoomButtons.forEach(button => {
+  button.addEventListener('click', () => zoomViewer(button.dataset.zoom === 'reset' ? 1 : viewerScale + (button.dataset.zoom === 'in' ? .5 : -.5)));
 });
 viewer.addEventListener('keydown', event => {
   if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
     event.preventDefault();
-    showCertificate(certificateIndex + (event.key === 'ArrowLeft' ? -1 : 1));
+    if (certificates.length > 1) showCertificate(certificateIndex + (event.key === 'ArrowLeft' ? -1 : 1));
+  } else if (['+', '=', '-', '0'].includes(event.key)) {
+    event.preventDefault();
+    zoomViewer(event.key === '0' ? 1 : viewerScale + (event.key === '-' ? -.5 : .5));
   }
 });
+function viewerPoint(event) {
+  const rect = viewerStage.getBoundingClientRect();
+  return { x: event.clientX - rect.left - rect.width / 2, y: event.clientY - rect.top - rect.height / 2 };
+}
+function startViewerGesture() {
+  const points = [...viewerPointers.values()];
+  if (!points.length) return;
+  const a = points[0], b = points[1];
+  viewerGesture = { x: viewerX, y: viewerY, scale: viewerScale, start: a,
+    moved: false, pinched: !!b, time: performance.now(),
+    midpoint: b ? { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 } : a,
+    distance: b ? Math.max(1, Math.hypot(a.x - b.x, a.y - b.y)) : 0 };
+}
+viewerStage.addEventListener('pointerdown', event => {
+  if (!viewerNaturalWidth || (event.pointerType === 'mouse' && event.button !== 0) || event.target.closest('button')) return;
+  viewerPointers.set(event.pointerId, viewerPoint(event));
+  viewerStage.setPointerCapture(event.pointerId);
+  startViewerGesture();
+});
+viewerStage.addEventListener('pointermove', event => {
+  if (!viewerPointers.has(event.pointerId) || !viewerGesture) return;
+  viewerPointers.set(event.pointerId, viewerPoint(event));
+  const points = [...viewerPointers.values()];
+  const a = points[0], b = points[1], g = viewerGesture;
+  if (b) {
+    if (!g.distance) { startViewerGesture(); return; }
+    const midpoint = { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 };
+    viewerScale = Math.max(1, Math.min(4, g.scale * Math.hypot(a.x - b.x, a.y - b.y) / g.distance));
+    viewerX = midpoint.x - (g.midpoint.x - g.x) * viewerScale / g.scale;
+    viewerY = midpoint.y - (g.midpoint.y - g.y) * viewerScale / g.scale;
+    g.moved = true;
+  } else {
+    const dx = a.x - g.start.x, dy = a.y - g.start.y;
+    if (Math.hypot(dx, dy) > 8) g.moved = true;
+    if (viewerScale > 1) { viewerX = g.x + dx; viewerY = g.y + dy; }
+  }
+  viewerStage.classList.toggle('is-dragging', viewerScale > 1 && g.moved);
+  renderViewer();
+});
+function finishViewerPointer(event) {
+  if (!viewerPointers.has(event.pointerId)) return;
+  const g = viewerGesture, point = viewerPoint(event);
+  viewerPointers.delete(event.pointerId);
+  if (event.type === 'pointercancel' || event.type === 'lostpointercapture') {
+    resetViewerGesture(); return;
+  }
+  if (viewerPointers.size) {
+    startViewerGesture();
+    viewerGesture.pinched = true;
+    return;
+  }
+  viewerStage.classList.remove('is-dragging');
+  viewerGesture = undefined;
+  if (!g || g.pinched) { viewerLastTap = undefined; return; }
+  const dx = point.x - g.start.x, dy = point.y - g.start.y;
+  if (viewerScale === 1 && Math.abs(dx) > 60 && Math.abs(dy) < Math.abs(dx) * .65 && performance.now() - g.time < 700) {
+    if (certificates.length > 1) showCertificate(certificateIndex + (dx < 0 ? 1 : -1));
+    viewerLastTap = undefined;
+  } else if (!g.moved && performance.now() - g.time < 350) {
+    const now = performance.now();
+    if (viewerLastTap && now - viewerLastTap.time < 320 && Math.hypot(point.x - viewerLastTap.x, point.y - viewerLastTap.y) < 32) {
+      zoomViewer(viewerScale > 1 ? 1 : 2.5, point);
+      viewerLastTap = undefined;
+    } else viewerLastTap = { ...point, time: now };
+  } else viewerLastTap = undefined;
+}
+for (const type of ['pointerup', 'pointercancel', 'lostpointercapture']) viewerStage.addEventListener(type, finishViewerPointer);
+viewerStage.addEventListener('wheel', event => {
+  if (!viewerNaturalWidth) return;
+  if (event.ctrlKey || event.metaKey) {
+    event.preventDefault();
+    zoomViewer(viewerScale * Math.exp(-event.deltaY * .01), viewerPoint(event));
+  } else if (viewerScale > 1) {
+    event.preventDefault();
+    viewerX -= event.deltaX;
+    viewerY -= event.deltaY;
+    renderViewer();
+  }
+}, { passive: false });
+new ResizeObserver(fitViewer).observe(viewerStage);
 
 document.querySelectorAll('.gallery-card').forEach(card => {
   const dialog = document.getElementById(card.getAttribute('aria-controls'));
