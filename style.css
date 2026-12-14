@@ -638,7 +638,20 @@ body:has(.product-sheet[open]) { overflow: hidden; }
     --banner-copy-width: 100%;
     --banner-gap: 10px;
   }
-  .banner-scene img { object-position: center bottom; }
+  .banner-text {
+    grid-template-rows: auto; padding-block: 0;
+    min-height: calc(var(--banner-height) + 56px);
+  }
+  .banner-copy {
+    grid-row: 1; grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto auto auto minmax(0, 1fr) auto;
+    row-gap: var(--banner-gap); padding-block: var(--banner-top) var(--banner-bottom);
+  }
+  .banner-scene { background: #ecc8d4; }
+  .banner-scene:nth-child(2) { background: #cadceb; }
+  .banner-scene:nth-child(3) { background: #ecc4b2; }
+  .banner-scene:nth-child(4) { background: #fddb95; }
+  .banner-scene img { position: absolute; bottom: 0; height: auto; object-position: center bottom; }
   .banner-copy p { max-width: 43ch; }
   .banner-copy:last-child h2 { font-size: calc(var(--banner-title) * .88); }
 }
@@ -650,6 +663,7 @@ body:has(.product-sheet[open]) { overflow: hidden; }
   }
 }
 @media (max-width: 360px) {
+  .banner-copy h2 { font-size: calc(var(--banner-title) * .88); }
   .banner-slider {
     --banner-height: clamp(548px, calc(548px + (100cqw - 320px) * .28), 559px);
     --banner-title: clamp(37px, 12.2vw, 42px);
