@@ -194,10 +194,10 @@ function animate(time) {
   previousTime = time;
   if (track.scrollLeft !== renderedPosition) {
     position = renderedPosition = track.scrollLeft;
-    resumeReviewsAt = time + 1800;
+    resumeReviewsAt = reviewsHover.matches ? time + 1800 : 0;
   }
-  if (cycleWidth > 0 && visible && !document.hidden && !touching && !mouseOver &&
-      time >= resumeReviewsAt && (!reviewsHover.matches || !track.matches(':focus-within'))) {
+  if (cycleWidth > 0 && visible && !document.hidden &&
+      (!reviewsHover.matches || (!touching && !mouseOver && time >= resumeReviewsAt && !track.matches(':focus-within')))) {
     const speed = reducedMotion.matches ? 0.018 : 0.04;
     position = ((position + elapsed * speed) % cycleWidth + cycleWidth) % cycleWidth;
     track.scrollLeft = position;
@@ -206,6 +206,7 @@ function animate(time) {
   requestAnimationFrame(animate);
 }
 function updateTouch(event) {
+  if (!reviewsHover.matches) return;
   touching = event.targetTouches.length > 0;
   resumeReviewsAt = performance.now() + 1800;
 }
@@ -214,7 +215,7 @@ for (const type of ['touchstart', 'touchend', 'touchcancel']) {
 }
 track.addEventListener('pointerenter', event => { mouseOver = reviewsHover.matches && event.pointerType === 'mouse'; });
 track.addEventListener('pointerleave', () => { mouseOver = false; });
-reviewsHover.addEventListener('change', () => { mouseOver = false; });
+reviewsHover.addEventListener('change', () => { mouseOver = touching = false; resumeReviewsAt = 0; });
 new ResizeObserver(measure).observe(track);
 new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; }).observe(track);
 measure();

@@ -21,6 +21,17 @@
   margin: 0; background: #fff; border-radius: 19px; padding: clamp(23px,2vw,34px);
   display: flex; flex-direction: column; gap: 16px;
 }
+@media (hover: hover) and (pointer: fine) {
+  .review-track { padding-block-start: 8px; }
+  .review-track figure { outline: 2px solid transparent; outline-offset: -2px; transition: transform 180ms ease-out, outline-color 180ms ease-out; }
+  .review-track figure:hover { transform: translateY(-3px); outline-color: #edd7d9; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .review-track figure { transition: none; }
+  @media (hover: hover) and (pointer: fine) {
+    .review-track figure:hover { transform: none; }
+  }
+}
 .review-track figcaption { display: grid; gap: 22px; }
 .review-track strong { font-size: 23px; }
 .review-track blockquote { margin: 0; font: 16px/1.5 Arial,sans-serif; color: #53424b; }
