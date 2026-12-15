@@ -1098,7 +1098,7 @@ button.secondary[data-request] { padding: 0; }
 .lens-guide { display: block; }
 .guide-intro { margin-bottom: var(--heading-gap); }
 .guide-intro p { max-width: 65ch; }
-.guide-options { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; align-items: start; }
+.guide-options { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; align-items: start; }
 .guide-options .lens-detail { border: 0; }
 .guide-options summary {
   display: grid; grid-template-columns: 1fr auto; gap: 14px 8px; align-items: start;
@@ -1227,7 +1227,7 @@ details.documents[open] > div { margin-bottom: 18px; }
   .header-actions .btn { padding-inline: 9px; font-size: 13px; }
 }
 
-.guide-options #lenses-computer summary img { object-position: left center; }
+.guide-options .lens-detail:first-child summary img { object-position: left center; }
 @media (min-width: 741px) and (max-width: 960px) {
   .myopia-product { grid-template-columns: minmax(0, 1fr); gap: 14px; }
   .myopia-product .myopia-price {
@@ -1359,18 +1359,3 @@ html { -webkit-tap-highlight-color: transparent; }
 
 .repair, .guestbook { padding-block: clamp(28px, 3.3vw, 48px); }
 .review-track { margin-block-end: 0; padding-block-end: 0; }
-
-.guide-options { row-gap: 32px; }
-.guide-coatings { margin-top: 28px; }
-.guide-coatings summary { font-size: clamp(18px, 1.5vw, 23px); }
-.guide-coatings .disclosure-body { padding-bottom: 18px; }
-.guide-coatings .disclosure-body p:last-child { margin-bottom: 0; }
-.visit-steps .guide-availability { margin-top: 18px; font-size: 14px; line-height: 1.5; color: #65585d; }
-@media (max-width: 740px) {
-  .guide-options { row-gap: 0; }
-  .guide-coatings { margin-top: 24px; }
-}
-@media (min-width: 741px) {
-  .guide-options summary { grid-template-rows: auto minmax(2.4em, auto); }
-  .guide-options summary::after { align-self: center; }
-}
