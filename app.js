@@ -179,6 +179,7 @@ let renderedPosition = track.scrollLeft;
 let previousTime = 0;
 let touching = false;
 let mouseOver = false;
+const reviewsHover = matchMedia('(hover: hover) and (pointer: fine)');
 let visible = false;
 let resumeReviewsAt = 0;
 
@@ -196,7 +197,7 @@ function animate(time) {
     resumeReviewsAt = time + 1800;
   }
   if (cycleWidth > 0 && visible && !document.hidden && !touching && !mouseOver &&
-      time >= resumeReviewsAt && !track.matches(':focus-within')) {
+      time >= resumeReviewsAt && (!reviewsHover.matches || !track.matches(':focus-within'))) {
     const speed = reducedMotion.matches ? 0.018 : 0.04;
     position = ((position + elapsed * speed) % cycleWidth + cycleWidth) % cycleWidth;
     track.scrollLeft = position;
@@ -211,8 +212,9 @@ function updateTouch(event) {
 for (const type of ['touchstart', 'touchend', 'touchcancel']) {
   track.addEventListener(type, updateTouch, { passive: true });
 }
-track.addEventListener('pointerenter', event => { mouseOver = event.pointerType === 'mouse'; });
+track.addEventListener('pointerenter', event => { mouseOver = reviewsHover.matches && event.pointerType === 'mouse'; });
 track.addEventListener('pointerleave', () => { mouseOver = false; });
+reviewsHover.addEventListener('change', () => { mouseOver = false; });
 new ResizeObserver(measure).observe(track);
 new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; }).observe(track);
 measure();
@@ -237,7 +239,6 @@ let viewerNaturalHeight = 0;
 let viewerLoadId = 0;
 let viewerOpener;
 let viewerScroll;
-let viewerBodyStyle;
 let viewerGesture;
 let viewerLastTap;
 const viewerPointers = new Map();
@@ -299,7 +300,6 @@ function showCertificate(index) {
   viewer.querySelector('#viewer-title').textContent = name;
   viewer.querySelector('#viewer-title').title = name;
   viewer.querySelector('.viewer-owner').textContent = link.closest('li').querySelector('h3').textContent;
-  viewer.querySelector('.viewer-save').href = link.href;
   viewer.querySelector('.viewer-nav span').textContent = (certificateIndex + 1) + ' из ' + certificates.length;
   viewer.querySelector('.viewer-nav').hidden = certificates.length < 2;
   renderViewer();
@@ -377,12 +377,10 @@ document.querySelectorAll('.documents').forEach(group => {
       certificates = links;
       viewerOpener = link;
       viewerScroll = window.scrollY;
-      viewerBodyStyle = { position: document.body.style.position, top: document.body.style.top, width: document.body.style.width };
       viewerClosing = false;
       viewer.style.removeProperty('transform');
       viewer.showModal();
       if (viewerSheetMedia.matches && !reducedMotion.matches) viewer.animate([{ transform: 'translateY(100%)' }, { transform: 'translateY(0)' }], { duration: 280, easing: 'cubic-bezier(.2, .8, .2, 1)' });
-      Object.assign(document.body.style, { position: 'fixed', top: -viewerScroll + 'px', width: '100%' });
       showCertificate(index);
     });
   });
@@ -394,7 +392,6 @@ viewer.addEventListener('close', () => {
   viewer.style.removeProperty('transform');
   ++viewerLoadId;
   resetViewerGesture();
-  if (viewerBodyStyle) Object.assign(document.body.style, viewerBodyStyle);
   window.scrollTo({ top: viewerScroll, behavior: 'instant' });
   viewerOpener?.focus({ preventScroll: true });
 });
