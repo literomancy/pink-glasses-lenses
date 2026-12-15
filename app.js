@@ -324,6 +324,50 @@ function showCertificate(index) {
   image.src = link.href;
 }
 
+const viewerSheetMedia = matchMedia('(max-width: 740px), (max-height: 540px)');
+let viewerClosing = false;
+let viewerSheetDrag;
+async function closeCertificateViewer() {
+  if (!viewer.open || viewerClosing) return;
+  viewerClosing = true;
+  if (viewerSheetMedia.matches && !reducedMotion.matches) {
+    const animation = viewer.animate([
+      { transform: viewer.style.transform || 'translateY(0)' },
+      { transform: 'translateY(100%)' }
+    ], { duration: 220, easing: 'cubic-bezier(.4, 0, 1, 1)' });
+    await animation.finished.catch(() => {});
+  }
+  viewer.close();
+}
+viewer.addEventListener('cancel', event => {
+  event.preventDefault();
+  void closeCertificateViewer();
+});
+for (const surface of [viewer.querySelector('.viewer-grip'), viewer.querySelector('.viewer-heading')]) {
+  surface.addEventListener('pointerdown', event => {
+    if (!viewerSheetMedia.matches || viewerClosing || event.target.closest('button, a') || event.button !== 0) return;
+    viewer.getAnimations().forEach(animation => animation.cancel());
+    viewerSheetDrag = { id: event.pointerId, y: event.clientY, time: performance.now(), distance: 0 };
+    surface.setPointerCapture(event.pointerId);
+  });
+  surface.addEventListener('pointermove', event => {
+    if (viewerSheetDrag?.id !== event.pointerId) return;
+    viewerSheetDrag.distance = Math.max(0, event.clientY - viewerSheetDrag.y);
+    viewer.style.transform = `translateY(${viewerSheetDrag.distance}px)`;
+  });
+  for (const type of ['pointerup', 'pointercancel', 'lostpointercapture']) surface.addEventListener(type, event => {
+    if (viewerSheetDrag?.id !== event.pointerId) return;
+    const drag = viewerSheetDrag;
+    viewerSheetDrag = undefined;
+    if (type === 'pointerup' && (drag.distance > 80 || (drag.distance > 35 && drag.distance / (performance.now() - drag.time) > .6))) {
+      void closeCertificateViewer();
+    } else {
+      if (!reducedMotion.matches) viewer.animate([{ transform: viewer.style.transform }, { transform: 'translateY(0)' }], { duration: 180, easing: 'ease-out' });
+      viewer.style.removeProperty('transform');
+    }
+  });
+}
+
 document.querySelectorAll('.documents').forEach(group => {
   const links = [...group.querySelectorAll('a[href$=".webp"]')];
   links.forEach((link, index) => {
@@ -334,14 +378,20 @@ document.querySelectorAll('.documents').forEach(group => {
       viewerOpener = link;
       viewerScroll = window.scrollY;
       viewerBodyStyle = { position: document.body.style.position, top: document.body.style.top, width: document.body.style.width };
+      viewerClosing = false;
+      viewer.style.removeProperty('transform');
       viewer.showModal();
+      if (viewerSheetMedia.matches && !reducedMotion.matches) viewer.animate([{ transform: 'translateY(100%)' }, { transform: 'translateY(0)' }], { duration: 280, easing: 'cubic-bezier(.2, .8, .2, 1)' });
       Object.assign(document.body.style, { position: 'fixed', top: -viewerScroll + 'px', width: '100%' });
       showCertificate(index);
     });
   });
 });
-viewer.querySelector('.viewer-close').addEventListener('click', () => viewer.close());
+viewer.querySelector('.viewer-close').addEventListener('click', () => void closeCertificateViewer());
 viewer.addEventListener('close', () => {
+  viewerClosing = false;
+  viewerSheetDrag = undefined;
+  viewer.style.removeProperty('transform');
   ++viewerLoadId;
   resetViewerGesture();
   if (viewerBodyStyle) Object.assign(document.body.style, viewerBodyStyle);
@@ -351,7 +401,7 @@ viewer.addEventListener('close', () => {
 viewer.addEventListener('click', event => {
   if (event.target !== viewer) return;
   const rect = viewer.getBoundingClientRect();
-  if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) viewer.close();
+  if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) void closeCertificateViewer();
 });
 viewer.querySelector('.viewer-retry').addEventListener('click', () => showCertificate(certificateIndex));
 viewer.querySelectorAll('[data-step]').forEach(button => {
