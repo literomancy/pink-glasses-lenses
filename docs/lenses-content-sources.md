@@ -31,3 +31,14 @@
 ## Цены
 
 Оставлены только цены, подтверждённые заказчиком: Stellest от 17 500 ₽ и Rodenstock MyCon Myopia Control от 18 000 ₽ за одну линзу. Цена Stellest не распространена на Stellest 2.0. Для MyoCare и MiYOSMART цена не добавлялась. Материалы производителей не использованы как подтверждение наличия конкретной комплектации в салоне.
+
+## Дополнение: производители и покрытия
+
+Для блоков Essilor использованы ранее перечисленные материалы заказчика по Varilux, Essentials, Eyezen, Transitions, Xperio и Crizal. Актуальные названия и назначение дополнительно проверены по первичным источникам:
+
+- [ZEISS DuraVision Plus](https://www.zeiss.com/vision-care/ru/need-new-lenses/duravision-coatings.html).
+- [ZEISS BlueGuard](https://www.zeiss.com/vision-care/ru/need-new-lenses/blueguard.html) — фильтрация находится в материале, а не является отдельным покрытием.
+- [HOYA Hi-Vision Meiryo](https://www.hoyavision.com/ru/vision-products/anti-reflective-coatings/hi-vision-meiryo/).
+- [Rodenstock: линзы и Solitaire LayR](https://www.rodenstock.com/lenses).
+
+Это справочник по линейкам производителей, а не подтверждение наличия каждой комплектации в салоне. Не добавлялись цены, сравнительные проценты эффективности, обещания полной защиты от царапин или заявления о наличии оборудования для биометрических измерений.

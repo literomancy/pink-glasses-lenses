@@ -12,8 +12,11 @@ document.querySelectorAll('[data-request]').forEach(button => {
     requestForm.hidden = false;
     requestStatus.hidden = true;
     if (!requestSending) requestError.hidden = true;
+    requestSheet.querySelector('.request-extra').open = Boolean(requestForm.elements.email.value || requestForm.elements.message.value);
     requestSheet.showModal();
+    syncRequestViewport();
     if (!phoneLayout.matches) requestForm.elements.name.focus();
+    else document.getElementById('request-title').focus({ preventScroll: true });
   });
 });
 async function closeRequestSheet() {
@@ -40,6 +43,40 @@ requestSheet.addEventListener('click', event => {
     void closeRequestSheet();
   }
 });
+function syncRequestViewport() {
+  if (!requestSheet.open || !phoneLayout.matches) {
+    requestSheet.style.removeProperty('--request-available-height');
+    requestSheet.style.removeProperty('--request-keyboard-inset');
+    requestSheet.classList.remove('is-keyboard');
+    return;
+  }
+  const viewport = window.visualViewport;
+  const height = viewport?.height || window.innerHeight;
+  const top = viewport?.offsetTop || 0;
+  const inset = Math.max(0, window.innerHeight - height - top);
+  const headerBottom = Math.max(0, document.querySelector('header').getBoundingClientRect().bottom - top);
+  requestSheet.style.setProperty('--request-available-height', Math.max(120, height - headerBottom - 12) + 'px');
+  requestSheet.style.setProperty('--request-keyboard-inset', inset + 'px');
+  requestSheet.classList.toggle('is-keyboard', height < 500 || inset > 100);
+  requestAnimationFrame(() => {
+    const field = document.activeElement;
+    if (!requestSheet.open || !requestForm.contains(field) || !field.matches('input, textarea')) return;
+    const content = requestSheet.querySelector('.request-content');
+    const area = content.getBoundingClientRect();
+    const rect = field.getBoundingClientRect();
+    if (rect.bottom > area.bottom - 8) content.scrollTop += rect.bottom - area.bottom + 8;
+    else if (rect.top < area.top + 8) content.scrollTop -= area.top - rect.top + 8;
+  });
+}
+window.visualViewport?.addEventListener('resize', syncRequestViewport);
+window.visualViewport?.addEventListener('scroll', syncRequestViewport);
+window.addEventListener('resize', syncRequestViewport);
+requestSheet.addEventListener('close', syncRequestViewport);
+requestForm.addEventListener('invalid', event => {
+  const extra = event.target.closest('.request-extra');
+  if (extra) extra.open = true;
+}, true);
+
 requestForm.elements.phone.addEventListener('input', event => event.target.setCustomValidity(''));
 requestForm.addEventListener('submit', async event => {
   event.preventDefault();
@@ -57,12 +94,13 @@ requestForm.addEventListener('submit', async event => {
   if (!data.get('email').trim()) data.delete('email');
   data.set('Страница', location.href);
   const fields = requestForm.querySelector('fieldset');
-  const submit = requestForm.querySelector('[type="submit"]');
+  const submit = requestSheet.querySelector('.request-submit');
   const controller = new AbortController();
   const timeout = setTimeout(() => controller.abort(), 25000);
 
   requestSending = true;
   fields.disabled = true;
+  submit.disabled = true;
   submit.textContent = 'Отправляем…';
   requestForm.setAttribute('aria-busy', 'true');
   requestError.hidden = true;
@@ -91,6 +129,7 @@ requestForm.addEventListener('submit', async event => {
     clearTimeout(timeout);
     requestSending = false;
     fields.disabled = false;
+    submit.disabled = false;
     submit.textContent = 'Оставить заявку';
     requestForm.removeAttribute('aria-busy');
   }
