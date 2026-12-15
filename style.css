@@ -1481,3 +1481,18 @@ html { -webkit-tap-highlight-color: transparent; }
   .myopia.lens-children { grid-template-areas: "heading" "photo" "copy" "products" "sun"; }
 }
 .lens-children { row-gap: 24px; }
+
+.lens-coating-photo { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 8px; margin-bottom: 18px; }
+.children-sun-illustrated { display: grid; grid-template-columns: minmax(0, .55fr) minmax(0, 1fr); align-items: center; gap: 26px; }
+.children-tint-photo { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 10px; }
+.lens-selection-illustrated {
+  grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+  grid-template-areas: "image copy" "image actions"; gap: 20px clamp(28px, 4vw, 64px); align-items: start;
+}
+.lens-selection-photo { grid-area: image; display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; border: 1px solid var(--photo-border); border-radius: 12px; }
+.lens-selection-illustrated > div:not(.lens-selection-actions) { grid-area: copy; }
+.lens-selection-illustrated .lens-selection-actions { grid-area: actions; display: flex; flex-wrap: wrap; align-items: center; gap: 18px 24px; }
+@media (max-width: 740px) {
+  .children-sun-illustrated { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .lens-selection-illustrated { grid-template-columns: minmax(0, 1fr); grid-template-areas: "image" "copy" "actions"; gap: 24px; }
+}
