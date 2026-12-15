@@ -1451,3 +1451,33 @@ html { -webkit-tap-highlight-color: transparent; }
   .lens-coating-grid { grid-template-columns: minmax(0, 1fr); }
   .lens-selection { gap: 24px; }
 }
+
+.lens-catalog > .lens-children { margin-top: 32px; padding-top: 40px; border-top: 1px solid var(--rule); }
+.lens-children { scroll-margin-top: 18px; }
+.lens-children #myopia-title { font-size: clamp(36px, 4.2vw, 60px); }
+.lens-children .myopia-body > p + p { margin-top: 16px; }
+.children-lenses { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+.children-lenses article { display: flex; flex-direction: column; min-width: 0; padding: 26px; border: 1px solid var(--photo-border); border-radius: 12px; background: #f7eeed; }
+.lens-brand { color: var(--wine); font-size: 13px; margin-bottom: 9px; }
+.children-lenses h3 { margin: 0 0 14px; font: 650 clamp(23px, 2.2vw, 30px)/1.15 system-ui, sans-serif; letter-spacing: -.035em; }
+.children-lenses p, .children-sun p { font-size: clamp(16px, 1.25vw, 18px); line-height: 1.6; color: #55444c; }
+.children-lenses .children-price { display: grid; gap: 5px; margin-top: auto; padding-top: 20px; }
+.children-price strong { color: var(--wine); font-size: 19px; }
+.children-price span { color: #75656c; font-size: 14px; }
+.children-sun { grid-column: 1 / -1; padding: 22px 26px; border: 1px solid var(--photo-border); border-radius: 12px; }
+.children-sun h3 { font-size: 22px; line-height: 1.3; margin: 0 0 10px; }
+.lens-faq { margin-top: 40px; }
+.lens-faq > h3 { margin: 0 0 22px; font: 650 clamp(28px, 2.6vw, 40px)/1.12 system-ui, sans-serif; letter-spacing: -.045em; }
+.lens-faq .lens-detail summary { font-size: clamp(18px, 1.5vw, 23px); }
+.lens-faq .lens-detail > p { padding-bottom: 18px; margin-bottom: 0; }
+.lens-inline-link { text-decoration: underline; text-underline-offset: .2em; }
+@media (1201px <= width <= 1360px) { .header-actions .header-max { display: none; } }
+@media (max-width: 740px) {
+  .children-lenses { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  .children-lenses article { padding: 22px; }
+  .children-sun { padding: 20px 22px; }
+  .lens-children > .children-lenses { grid-area: products; }
+  .lens-children > .children-sun { grid-area: sun; }
+  .myopia.lens-children { grid-template-areas: "heading" "photo" "copy" "products" "sun"; }
+}
+.lens-children { row-gap: 24px; }
