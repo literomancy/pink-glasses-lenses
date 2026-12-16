@@ -1562,3 +1562,9 @@ html { -webkit-tap-highlight-color: transparent; }
   .manufacturer-detail > summary img { width: 64px; }
   .manufacturer-content { padding-inline: 18px; }
 }
+.header-actions a.header-max { display: inline-flex; align-items: center; justify-content: center; padding: 7px 12px; border: 1px solid var(--ink); border-radius: 22px; font-size: 14px; }
+@media (max-width: 740px) {
+  .header-actions a.header-max { display: none; }
+  header nav .menu-max::after { content: none; }
+}
+@media (1201px <= width <= 1360px) { .header-actions a.header-max { display: none; } }
