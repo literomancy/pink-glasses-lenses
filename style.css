@@ -1378,25 +1378,37 @@ html { -webkit-tap-highlight-color: transparent; }
 /* A standalone guide to spectacle lenses. */
 .lens-catalog-heading { align-items: start; }
 .lens-catalog-heading p { max-width: 48ch; font-size: clamp(17px, 1.4vw, 20px); line-height: 1.55; }
-.lens-navigation {
-  display: block; margin-bottom: clamp(28px, 3.5vw, 48px); padding: 22px 26px;
-  background: #f7eeed; border: 1px solid var(--photo-border); border-radius: 16px;
+.lens-navigation { display: block; margin-bottom: clamp(28px, 3.5vw, 48px); }
+.lens-navigation-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.lens-navigation-card {
+  display: flex; align-items: center; gap: 14px; min-width: 0; min-height: 84px;
+  padding: 16px 18px; border: 1px solid var(--photo-border); border-radius: 12px;
+  font-size: 16px; line-height: 1.35; transition: border-color 180ms ease, background-color 180ms ease;
 }
-.lens-navigation-label { margin: 0 0 6px; color: #75656c; font-size: 13px; line-height: 1.4; }
-.lens-navigation-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: 26px; }
-.lens-navigation a {
-  display: flex; align-items: center; justify-content: space-between; gap: 14px;
-  min-width: 0; min-height: 56px; padding: 12px 0; border: 0; border-bottom: 1px solid #dfced3;
-  border-radius: 0; font-size: 16px; line-height: 1.35;
-}
-.lens-navigation a span { min-width: 0; }
-.lens-navigation a svg { flex: none; width: 16px; height: 16px; color: var(--wine); transition: translate 180ms ease; }
-.lens-navigation a:focus-visible { outline-offset: 4px; border-radius: 2px; }
-.lens-navigation-additional { margin-top: 20px; }
+.lens-navigation-card span { min-width: 0; }
+.lens-nav-icon { flex: none; width: 28px; height: 28px; color: var(--wine); }
+.lens-navigation a:focus-visible { outline-offset: 4px; }
+.lens-navigation-additional { display: flex; flex-wrap: wrap; gap: 12px 30px; margin-top: 22px; }
+.lens-navigation-additional a { display: inline-flex; align-items: center; gap: 8px; min-height: 32px; color: var(--wine); font-size: 15px; line-height: 1.4; }
+.lens-navigation-additional svg { flex: none; width: 14px; height: 14px; }
 @media (hover: hover) and (pointer: fine) {
-  .lens-navigation a:hover { color: var(--wine); border-bottom-color: var(--wine); }
-  .lens-navigation a:hover svg { translate: 0 2px; }
+  .lens-navigation-card:hover { border-color: var(--wine); background-color: #f7eeed; }
+  .lens-navigation-additional a:hover { text-decoration: underline; text-underline-offset: .2em; }
 }
+@media (max-width: 1100px) {
+  .lens-navigation-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 600px) {
+  .lens-navigation-grid { gap: 10px; }
+  .lens-navigation-card { flex-direction: column; align-items: flex-start; justify-content: flex-start; gap: 12px; min-height: 112px; padding: 16px 14px; font-size: 15px; }
+  .lens-nav-icon { width: 26px; height: 26px; }
+  .lens-navigation-additional { column-gap: 24px; row-gap: 8px; margin-top: 16px; }
+  .lens-navigation-additional a { font-size: 14px; }
+}
+@media (max-width: 380px) {
+  .lens-navigation-card { padding-inline: 10px; font-size: 14px; }
+}
+@media (prefers-reduced-motion: reduce) { .lens-navigation-card { transition: none; } }
 .lens-type {
   display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
   align-items: start; gap: clamp(28px, 4vw, 64px);
@@ -1448,9 +1460,6 @@ html { -webkit-tap-highlight-color: transparent; }
   .lens-selection-actions { display: flex; flex-wrap: wrap; justify-content: flex-start; gap: 18px 24px; }
 }
 @media (max-width: 740px) {
-  .lens-navigation { padding: 18px; }
-  .lens-navigation-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 20px; }
-  .lens-navigation a { min-height: 54px; gap: 8px; font-size: 15px; white-space: normal; }
   .lens-type { grid-template-columns: minmax(0, 1fr); gap: 22px; padding-block: 28px; scroll-margin-top: 18px; }
   .lens-type h3 { font-size: clamp(30px, 7.5vw, 38px); }
   .lens-type-note { padding: 16px 18px; }
@@ -1574,14 +1583,3 @@ html { -webkit-tap-highlight-color: transparent; }
   header nav .menu-max::after { content: none; }
 }
 @media (1201px <= width <= 1360px) { .header-actions a.header-max { display: none; } }
-
-@media (741px <= width <= 960px) {
-  .lens-navigation { padding: 20px; }
-  .lens-navigation-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-}
-@media (max-width: 380px) {
-  .lens-navigation { padding: 16px; }
-  .lens-navigation-grid { grid-template-columns: minmax(0, 1fr); }
-  .lens-navigation a { min-height: 48px; }
-}
-@media (prefers-reduced-motion: reduce) { .lens-navigation a svg { transition: none; } }
