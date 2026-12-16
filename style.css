@@ -92,6 +92,13 @@ html:has(.certificate-viewer[open]) { overflow: hidden; }
   object-fit: contain; border: 1px solid #d9cdcb; border-radius: 2px;
   background: #fff; box-shadow: 0 3px 18px #44203312; -webkit-user-drag: none;
 }
+.viewer-document.is-corrected {
+  overflow: hidden; background: #fff; border: 1px solid #d9cdcb; border-radius: 2px;
+  box-shadow: 0 3px 18px #44203312;
+}
+.certificate-viewer .is-corrected .viewer-image {
+  position: absolute; border: 0; border-radius: 0; box-shadow: none;
+}
 .viewer-loading, .viewer-error {
   position: absolute; inset: 0; display: flex; flex-direction: column;
   align-items: center; justify-content: center; gap: 14px; padding: 24px;

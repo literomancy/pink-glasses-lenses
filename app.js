@@ -276,6 +276,7 @@ let viewerWidth = 0;
 let viewerHeight = 0;
 let viewerNaturalWidth = 0;
 let viewerNaturalHeight = 0;
+let viewerCorrection;
 let viewerLoadId = 0;
 let viewerOpener;
 let viewerScroll;
@@ -307,6 +308,15 @@ function fitViewer() {
   viewerHeight = Math.max(1, viewerNaturalHeight * fit);
   viewerDocument.style.width = viewerWidth + 'px';
   viewerDocument.style.height = viewerHeight + 'px';
+  if (viewerCorrection) {
+    const { width, height, left, top, rotation } = viewerCorrection;
+    viewerImage.style.width = width * fit + 'px';
+    viewerImage.style.height = height * fit + 'px';
+    viewerImage.style.left = -left * fit + 'px';
+    viewerImage.style.top = -top * fit + 'px';
+    viewerImage.style.transformOrigin = `${(left + viewerNaturalWidth / 2) * fit}px ${(top + viewerNaturalHeight / 2) * fit}px`;
+    viewerImage.style.transform = `rotate(${rotation}deg)`;
+  }
   renderViewer();
 }
 function zoomViewer(scale, anchor = { x: 0, y: 0 }) {
@@ -332,6 +342,9 @@ function showCertificate(index) {
   viewerScale = 1;
   viewerX = viewerY = 0;
   viewerNaturalWidth = viewerNaturalHeight = 0;
+  viewerCorrection = undefined;
+  viewerDocument.classList.remove('is-corrected');
+  for (const property of ['width', 'height', 'left', 'top', 'transform-origin', 'transform']) viewerImage.style.removeProperty(property);
   viewerDocument.hidden = true;
   viewerLoading.hidden = false;
   viewerError.hidden = true;
@@ -360,6 +373,19 @@ function showCertificate(index) {
     if (loadId !== viewerLoadId || !viewer.open) return;
     viewerNaturalWidth = image.naturalWidth;
     viewerNaturalHeight = image.naturalHeight;
+    if (link.dataset.crop || link.dataset.rotation) {
+      // Display-only crop and rotation keep the original scan unchanged.
+      const crop = (link.dataset.crop || '0 0 0 0').split(/\s+/).map(Number);
+      const rotation = Number(link.dataset.rotation || 0);
+      if (crop.length === 4 && crop.every(value => Number.isFinite(value) && value >= 0 && value < .45) && Number.isFinite(rotation)) {
+        const [left, top, right, bottom] = crop;
+        viewerCorrection = { width: image.naturalWidth, height: image.naturalHeight,
+          left: left * image.naturalWidth, top: top * image.naturalHeight, rotation };
+        viewerNaturalWidth *= 1 - left - right;
+        viewerNaturalHeight *= 1 - top - bottom;
+        viewerDocument.classList.add('is-corrected');
+      }
+    }
     viewerLoading.hidden = true;
     viewerDocument.hidden = false;
     viewerStage.setAttribute('aria-busy', 'false');
