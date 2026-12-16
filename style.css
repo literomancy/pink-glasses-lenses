@@ -181,6 +181,9 @@ html:has(.certificate-viewer[open]) { overflow: hidden; }
   --page-width: min(1336px, 91cqw);
   --chapter-gap: clamp(48px, 6vw, 88px);
   --heading-gap: clamp(24px, 3vw, 44px);
+  --text-body: clamp(16px, 1.25vw, 18px);
+  --text-body-leading: 1.6;
+  --title-subsection: clamp(30px, 2.6vw, 40px);
 }
 * { box-sizing: border-box; }
 body { margin: 0; container-type: inline-size; background: var(--paper); color: var(--ink); font: 16px/1.53 Arial, sans-serif; }
@@ -512,7 +515,7 @@ html:has(.product-sheet[open]) { overflow: hidden; }
 .visit-steps li:first-child { padding-top: 0; }
 .visit-steps li + li { border-top: 1px solid var(--rule); }
 .visit-steps img { display: block; width: 100%; height: auto; aspect-ratio: 1.5; object-fit: cover; border-radius: 6px; }
-.visit-steps h3 { max-width: 17ch; margin: 0 0 20px; font: 550 clamp(32px,3.6vw,60px)/1.03 system-ui,sans-serif; letter-spacing: -.06em; }
+.visit-steps h3 { max-width: 17ch; margin: 0 0 20px; font: 650 var(--title-subsection)/1.12 system-ui,sans-serif; letter-spacing: -.045em; }
 .visit-steps p { max-width: 52ch; font-size: clamp(16px,1.25vw,20px); }
 .visit-steps p + p { margin-top: 12px; }
 @media (min-width: 741px) {
@@ -616,7 +619,7 @@ html:has(.product-sheet[open]) { overflow: hidden; }
   .lens-detail summary:hover { color: var(--wine); }
 }
 .lens-detail[open] summary::after { background: linear-gradient(white,white) center/14px 2px no-repeat var(--wine); }
-.lens-detail p { max-width: 64ch; margin-bottom: 14px; color: #55444c; font-size: clamp(16px, 1.25vw, 18px); line-height: 1.6; }
+.lens-detail p { max-width: 64ch; margin-bottom: 14px; color: #55444c; font-size: var(--text-body); line-height: var(--text-body-leading); }
 .lens-detail p:last-child { margin-bottom: 24px; }
 .product-sheet .product-section-link { display: inline-block; margin-top: 12px; }
 @media (max-width: 960px) {
@@ -945,7 +948,7 @@ button.secondary[data-request] { padding: 0; }
   .section-heading { display: grid; gap: 12px; }
   .section-heading p { max-width: 50ch; }
   .visit-steps li { gap: clamp(26px, 4vw, 46px); }
-  .visit-steps h3 { font-size: clamp(31px, 4vw, 48px); margin-bottom: 14px; }
+  .visit-steps h3 { margin-bottom: 14px; }
   .visit-steps p { font-size: inherit; }
 
   .gallery-wall { gap: clamp(12px, 2vw, 22px); }
@@ -1022,7 +1025,6 @@ button.secondary[data-request] { padding: 0; }
   .visit-steps li { gap: 18px; padding-block: 26px; }
   .visit-steps li:last-child { padding-block-end: 0; }
   .consultation > .btn { margin-top: 18px; }
-  .visit-steps h3 { font-size: clamp(34px, 7.8vw, 46px); }
   .gallery-wall { grid-template-columns: minmax(0, 1fr); }
   .gallery-card:nth-child(n) {
     grid-column: 1; grid-template-columns: minmax(0, 43%) minmax(0, 1fr);
@@ -1421,12 +1423,12 @@ html { -webkit-tap-highlight-color: transparent; }
 #lenses-computer .lens-type-photo { object-position: left center; }
 .lens-type-copy { min-width: 0; }
 .lens-type h3, .lens-coatings h3, .lens-selection h3 {
-  font: 650 clamp(28px, 2.6vw, 40px)/1.12 system-ui, sans-serif;
+  font: 650 var(--title-subsection)/1.12 system-ui, sans-serif;
   letter-spacing: -.045em; text-wrap: balance;
 }
 .lens-type h3 { margin: 0 0 18px; }
 .lens-type-copy > p, .lens-type-note p, .lens-coatings p, .lens-selection p {
-  font-size: clamp(16px, 1.25vw, 18px); line-height: 1.6; color: #55444c;
+  font-size: var(--text-body); line-height: var(--text-body-leading); color: #55444c;
 }
 .lens-type-copy > p + p { margin-top: 14px; }
 .lens-type-copy > .lens-type-lead { color: var(--ink); }
@@ -1452,7 +1454,6 @@ html { -webkit-tap-highlight-color: transparent; }
 .lens-selection-actions > a { text-decoration: underline; text-underline-offset: .2em; }
 @media (max-width: 960px) {
   .lens-type { gap: 24px; }
-  .lens-type h3 { font-size: 30px; }
   .lens-coating-grid { gap: 12px; }
   .lens-coating-grid > div { padding: 18px; }
   .lens-selection { grid-template-columns: minmax(0, 1fr); }
@@ -1460,7 +1461,6 @@ html { -webkit-tap-highlight-color: transparent; }
 }
 @media (max-width: 740px) {
   .lens-type { grid-template-columns: minmax(0, 1fr); gap: 22px; padding-block: 28px; scroll-margin-top: 18px; }
-  .lens-type h3 { font-size: clamp(30px, 7.5vw, 38px); }
   .lens-type-note { padding: 16px 18px; }
   .lens-coating-grid { grid-template-columns: minmax(0, 1fr); }
   .lens-selection { gap: 24px; }
@@ -1478,14 +1478,14 @@ html { -webkit-tap-highlight-color: transparent; }
 .children-lenses article { display: flex; flex-direction: column; min-width: 0; padding: 26px; border: 1px solid var(--photo-border); border-radius: 12px; background: #f7eeed; }
 .lens-brand { color: var(--wine); font-size: 13px; margin-bottom: 9px; }
 .children-lenses h3 { margin: 0 0 14px; font: 650 clamp(23px, 2.2vw, 30px)/1.15 system-ui, sans-serif; letter-spacing: -.035em; }
-.children-lenses p, .children-sun p { font-size: clamp(16px, 1.25vw, 18px); line-height: 1.6; color: #55444c; }
+.children-lenses p, .children-sun p { font-size: var(--text-body); line-height: var(--text-body-leading); color: #55444c; }
 .children-lenses .children-price { display: grid; gap: 5px; margin-top: auto; padding-top: 20px; }
 .children-price strong { color: var(--wine); font-size: 19px; }
 .children-price span { color: #75656c; font-size: 14px; }
 .children-sun { grid-column: 1 / -1; padding: 22px 26px; border: 1px solid var(--photo-border); border-radius: 12px; }
 .children-sun h3 { font-size: 22px; line-height: 1.3; margin: 0 0 10px; }
 .lens-faq { margin-top: 40px; }
-.lens-faq > h3 { margin: 0 0 22px; font: 650 clamp(28px, 2.6vw, 40px)/1.12 system-ui, sans-serif; letter-spacing: -.045em; }
+.lens-faq > h3 { margin: 0 0 22px; font: 650 var(--title-subsection)/1.12 system-ui, sans-serif; letter-spacing: -.045em; }
 .lens-faq .lens-detail summary { font-size: clamp(18px, 1.5vw, 23px); }
 .lens-faq .lens-detail > p { padding-bottom: 18px; margin-bottom: 0; }
 .lens-inline-link { text-decoration: underline; text-underline-offset: .2em; }
@@ -1555,8 +1555,8 @@ html { -webkit-tap-highlight-color: transparent; }
 
 .lens-manufacturers { margin-top: 40px; scroll-margin-top: 18px; }
 .lens-manufacturers-heading { max-width: 76ch; margin-bottom: 24px; }
-.lens-manufacturers-heading h3 { margin: 0 0 14px; font: 650 clamp(28px, 2.6vw, 40px)/1.12 system-ui, sans-serif; letter-spacing: -.045em; }
-.lens-manufacturers-heading p { font-size: clamp(16px, 1.25vw, 18px); line-height: 1.6; color: #55444c; }
+.lens-manufacturers-heading h3 { margin: 0 0 14px; font: 650 var(--title-subsection)/1.12 system-ui, sans-serif; letter-spacing: -.045em; }
+.lens-manufacturers-heading p { font-size: var(--text-body); line-height: var(--text-body-leading); color: #55444c; }
 .manufacturer-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; align-items: start; }
 .lens-manufacturers .manufacturer-detail { min-width: 0; border: 1px solid var(--photo-border); border-radius: 12px; }
 .manufacturer-detail > summary { display: grid; grid-template-columns: 112px minmax(0, 1fr) auto; align-items: center; gap: 16px; padding: 18px; font-size: 26px; }
@@ -1586,3 +1586,18 @@ html { -webkit-tap-highlight-color: transparent; }
   header nav .menu-max::after { content: none; }
 }
 @media (1201px <= width <= 1360px) { .header-actions a.header-max { display: none; } }
+
+/* Reading text has the same size and leading in every content section. */
+.visit-steps > li > div > p,
+.lens-type-copy > p, .myopia-body > p,
+.team-profiles p, .repair .repair-description,
+.salon-benefits dd, .welcome-copy > p, .guestbook-heading p,
+.product-sheet > div > p, .review-track blockquote,
+.children-lenses p, .children-sun p, .lens-coatings p,
+.lens-selection p, .lens-manufacturers-heading p, .manufacturer-range dd {
+  font-size: var(--text-body); line-height: var(--text-body-leading);
+}
+.team-profiles .team-experience,
+.lens-selection p.lens-availability, .manufacturer-content .manufacturer-note {
+  font-size: 14px; line-height: 1.5;
+}
