@@ -1468,10 +1468,14 @@ html { -webkit-tap-highlight-color: transparent; }
 }
 
 .lens-catalog > .lens-children { margin-top: 32px; padding-top: 40px; border-top: 1px solid var(--rule); }
-.lens-children { scroll-margin-top: 18px; }
+.myopia.lens-children {
+  --children-column-gap: clamp(18px, 2vw, 28px);
+  grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--children-column-gap);
+  scroll-margin-top: 18px;
+}
 .lens-children #myopia-title { font-size: clamp(36px, 4.2vw, 60px); }
 .lens-children .myopia-body > p + p { margin-top: 16px; }
-.children-lenses { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+.children-lenses { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px var(--children-column-gap); }
 .children-lenses article { display: flex; flex-direction: column; min-width: 0; padding: 26px; border: 1px solid var(--photo-border); border-radius: 12px; background: #f7eeed; }
 .lens-brand { color: var(--wine); font-size: 13px; margin-bottom: 9px; }
 .children-lenses h3 { margin: 0 0 14px; font: 650 clamp(23px, 2.2vw, 30px)/1.15 system-ui, sans-serif; letter-spacing: -.035em; }
@@ -1493,7 +1497,7 @@ html { -webkit-tap-highlight-color: transparent; }
   .children-sun { padding: 20px 22px; }
   .lens-children > .children-lenses { grid-area: products; }
   .lens-children > .children-sun { grid-area: sun; }
-  .myopia.lens-children { grid-template-areas: "heading" "photo" "copy" "products" "sun"; }
+  .myopia.lens-children { grid-template-columns: minmax(0, 1fr); grid-template-areas: "heading" "photo" "copy" "products" "sun"; }
 }
 .lens-children { row-gap: 24px; }
 
