@@ -13,6 +13,7 @@ document.querySelectorAll('[data-request]').forEach(button => {
     requestStatus.hidden = true;
     if (!requestSending) requestError.hidden = true;
     requestSheet.showModal();
+    requestSheet.querySelector('.request-content').scrollTop = 0;
     syncRequestViewport();
     if (!phoneLayout.matches) requestForm.elements.name.focus();
     else document.getElementById('request-title').focus({ preventScroll: true });
@@ -42,34 +43,44 @@ requestSheet.addEventListener('click', event => {
     void closeRequestSheet();
   }
 });
+let requestViewportFrame;
 function syncRequestViewport() {
-  if (!requestSheet.open || !phoneLayout.matches) {
-    requestSheet.style.removeProperty('--request-available-height');
-    requestSheet.style.removeProperty('--request-keyboard-inset');
-    requestSheet.classList.remove('is-keyboard');
-    return;
-  }
-  const viewport = window.visualViewport;
-  const height = viewport?.height || window.innerHeight;
-  const top = viewport?.offsetTop || 0;
-  const inset = Math.max(0, window.innerHeight - height - top);
-  const headerBottom = Math.max(0, document.querySelector('header').getBoundingClientRect().bottom - top);
-  requestSheet.style.setProperty('--request-available-height', Math.max(120, height - headerBottom - 12) + 'px');
-  requestSheet.style.setProperty('--request-keyboard-inset', inset + 'px');
-  requestSheet.classList.toggle('is-keyboard', height < 500 || inset > 100);
-  requestAnimationFrame(() => {
+  cancelAnimationFrame(requestViewportFrame);
+  requestViewportFrame = requestAnimationFrame(() => {
+    if (!requestSheet.open || !phoneLayout.matches) {
+      requestSheet.style.removeProperty('--request-available-height');
+      requestSheet.style.removeProperty('--request-viewport-top');
+      requestSheet.classList.remove('is-keyboard');
+      return;
+    }
+    const viewport = window.visualViewport;
+    const height = viewport?.height || window.innerHeight;
+    const top = viewport?.offsetTop || 0;
+    const inset = Math.max(0, window.innerHeight - height - top);
+    const header = document.querySelector('header').getBoundingClientRect();
+    const headerBottom = Math.max(0, Math.min(header.bottom - top, height - 180));
+    const gap = 12;
+    // Anchor to the visible viewport's top. A bottom inset can be applied twice
+    // by iOS when Safari also moves fixed elements above the keyboard.
+    requestSheet.style.setProperty('--request-viewport-top', top + headerBottom + gap + 'px');
+    requestSheet.style.setProperty('--request-available-height', Math.max(0, height - headerBottom - gap) + 'px');
+    requestSheet.classList.toggle('is-keyboard', height < 500 || inset > 100);
+
     const field = document.activeElement;
-    if (!requestSheet.open || !requestForm.contains(field) || !field.matches('input, textarea')) return;
+    if (!requestForm.contains(field) || !field.matches('input, textarea')) return;
     const content = requestSheet.querySelector('.request-content');
     const area = content.getBoundingClientRect();
     const rect = field.getBoundingClientRect();
+    const label = field.closest('label').getBoundingClientRect();
+    const start = label.height < area.height - 16 ? label.top : rect.top;
     if (rect.bottom > area.bottom - 8) content.scrollTop += rect.bottom - area.bottom + 8;
-    else if (rect.top < area.top + 8) content.scrollTop -= area.top - rect.top + 8;
+    else if (start < area.top + 8) content.scrollTop -= area.top - start + 8;
   });
 }
 window.visualViewport?.addEventListener('resize', syncRequestViewport);
 window.visualViewport?.addEventListener('scroll', syncRequestViewport);
 window.addEventListener('resize', syncRequestViewport);
+requestForm.addEventListener('focusin', syncRequestViewport);
 requestSheet.addEventListener('close', syncRequestViewport);
 
 for (const name of ['name', 'message']) {

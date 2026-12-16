@@ -1540,7 +1540,11 @@ html { -webkit-tap-highlight-color: transparent; }
 .request-sheet:has(#request-form[hidden]) .request-sheet-actions { display: none; }
 #request-status { font-size: 18px; padding-block: 12px; }
 @media (max-width: 740px) {
-  .request-sheet { bottom: var(--request-keyboard-inset, 0px); height: auto; max-height: var(--request-available-height, calc(100dvh - var(--header-height) - 12px)); padding: 0; }
+  .request-sheet {
+    top: var(--request-viewport-top, calc(var(--header-height) + 12px)); bottom: auto;
+    height: var(--request-available-height, calc(100dvh - var(--header-height) - 12px));
+    max-height: none; padding: 0;
+  }
   .request-heading { padding: 16px var(--gutter) 14px; gap: 8px 10px; }
   .request-heading h2 { font-size: clamp(28px, 8vw, 36px); }
   .request-content { padding: 0 var(--gutter) 14px; }
