@@ -1428,7 +1428,6 @@ html { -webkit-tap-highlight-color: transparent; }
 }
 
 /* A standalone guide to spectacle lenses. */
-.consultation + .lens-catalog { border-top: 1px solid var(--rule); padding-top: 40px; }
 .lens-catalog-heading { align-items: start; }
 .lens-navigation { display: block; margin-bottom: clamp(28px, 3.5vw, 48px); }
 .lens-navigation-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
