@@ -13,8 +13,9 @@ document.querySelectorAll('[data-request]').forEach(button => {
     requestStatus.hidden = true;
     if (!requestSending) requestError.hidden = true;
     requestSheet.showModal();
+    requestSheet.style.removeProperty('--request-scroll-room');
+    requestSheet.scrollTop = 0;
     requestSheet.querySelector('.request-content').scrollTop = 0;
-    syncRequestViewport();
     if (!phoneLayout.matches) requestForm.elements.name.focus();
     else document.getElementById('request-title').focus({ preventScroll: true });
   });
@@ -43,45 +44,33 @@ requestSheet.addEventListener('click', event => {
     void closeRequestSheet();
   }
 });
-let requestViewportFrame;
-function syncRequestViewport() {
-  cancelAnimationFrame(requestViewportFrame);
-  requestViewportFrame = requestAnimationFrame(() => {
+let requestFocusFrame;
+function keepRequestFieldVisible() {
+  cancelAnimationFrame(requestFocusFrame);
+  requestFocusFrame = requestAnimationFrame(() => {
     if (!requestSheet.open || !phoneLayout.matches) {
-      requestSheet.style.removeProperty('--request-available-height');
-      requestSheet.style.removeProperty('--request-viewport-top');
-      requestSheet.classList.remove('is-keyboard');
+      requestSheet.style.removeProperty('--request-scroll-room');
       return;
     }
     const viewport = window.visualViewport;
-    const height = viewport?.height || window.innerHeight;
-    const top = viewport?.offsetTop || 0;
-    const inset = Math.max(0, window.innerHeight - height - top);
-    const header = document.querySelector('header').getBoundingClientRect();
-    const headerBottom = Math.max(0, Math.min(header.bottom - top, height - 180));
-    const gap = 12;
-    // Anchor to the visible viewport's top. A bottom inset can be applied twice
-    // by iOS when Safari also moves fixed elements above the keyboard.
-    requestSheet.style.setProperty('--request-viewport-top', top + headerBottom + gap + 'px');
-    requestSheet.style.setProperty('--request-available-height', Math.max(0, height - headerBottom - gap) + 'px');
-    requestSheet.classList.toggle('is-keyboard', height < 500 || inset > 100);
-
+    // Add room to scroll above the keyboard, without moving or resizing the sheet.
+    requestSheet.style.setProperty('--request-scroll-room', Math.max(0, innerHeight - (viewport?.height || innerHeight)) + 'px');
     const field = document.activeElement;
     if (!requestForm.contains(field) || !field.matches('input, textarea')) return;
-    const content = requestSheet.querySelector('.request-content');
-    const area = content.getBoundingClientRect();
+    const visibleTop = viewport?.offsetTop || 0;
+    const visibleBottom = visibleTop + (viewport?.height || innerHeight);
+    const top = Math.max(visibleTop, requestSheet.querySelector('.request-heading').getBoundingClientRect().bottom) + 8;
+    const bottom = Math.min(visibleBottom, requestSheet.querySelector('.request-sheet-actions').getBoundingClientRect().top) - 8;
     const rect = field.getBoundingClientRect();
-    const label = field.closest('label').getBoundingClientRect();
-    const start = label.height < area.height - 16 ? label.top : rect.top;
-    if (rect.bottom > area.bottom - 8) content.scrollTop += rect.bottom - area.bottom + 8;
-    else if (start < area.top + 8) content.scrollTop -= area.top - start + 8;
+    if (bottom - top < rect.height) return;
+    if (rect.bottom > bottom) requestSheet.scrollTop += rect.bottom - bottom;
+    else if (rect.top < top) requestSheet.scrollTop -= top - rect.top;
   });
 }
-window.visualViewport?.addEventListener('resize', syncRequestViewport);
-window.visualViewport?.addEventListener('scroll', syncRequestViewport);
-window.addEventListener('resize', syncRequestViewport);
-requestForm.addEventListener('focusin', syncRequestViewport);
-requestSheet.addEventListener('close', syncRequestViewport);
+requestForm.addEventListener('focusin', keepRequestFieldVisible);
+window.visualViewport?.addEventListener('resize', keepRequestFieldVisible);
+window.addEventListener('resize', keepRequestFieldVisible);
+requestSheet.addEventListener('close', keepRequestFieldVisible);
 
 for (const name of ['name', 'message']) {
   const field = requestForm.elements[name];

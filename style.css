@@ -1521,7 +1521,7 @@ html { -webkit-tap-highlight-color: transparent; }
 .request-heading { display: grid; grid-template-columns: minmax(0, 1fr) 44px; align-items: center; gap: 8px 12px; padding: 22px 24px 16px; }
 .request-heading h2 { margin: 0; font-size: clamp(30px, 3.5vw, 38px); line-height: 1.04; outline: none; }
 .request-heading .request-close { margin: 0; }
-.request-heading .request-callback { grid-column: 1 / -1; margin: 0; font-size: 16px; line-height: 1.4; }
+.request-content > .request-callback { margin: 0 0 16px; font-size: 16px; line-height: 1.4; }
 .request-content { min-height: 0; padding: 0 24px 18px; overflow-y: auto; overscroll-behavior: contain; scroll-padding-block: 12px; }
 #request-form, .request-fields { gap: 14px; }
 #request-form label { font-size: 15px; line-height: 1.35; }
@@ -1540,21 +1540,30 @@ html { -webkit-tap-highlight-color: transparent; }
 .request-sheet:has(#request-form[hidden]) .request-sheet-actions { display: none; }
 #request-status { font-size: 18px; padding-block: 12px; }
 @media (max-width: 740px) {
+  /* One native scroll container: focusing a field must not resize or move the sheet. */
   .request-sheet {
-    top: var(--request-viewport-top, calc(var(--header-height) + 12px)); bottom: auto;
-    height: var(--request-available-height, calc(100dvh - var(--header-height) - 12px));
-    max-height: none; padding: 0;
+    inset: auto 0 0; height: calc(100dvh - var(--header-height) - 12px);
+    max-height: calc(100dvh - var(--header-height) - 12px);
+    padding: 0; overflow-y: auto; overscroll-behavior: contain;
+    scroll-padding-block: 80px 116px;
   }
-  .request-heading { padding: 16px var(--gutter) 14px; gap: 8px 10px; }
+  .request-sheet[open] { display: grid; grid-template-rows: auto minmax(min-content, 1fr) auto auto; }
+  .request-sheet::after { content: ""; display: block; height: var(--request-scroll-room, 0px); pointer-events: none; }
+  .request-heading {
+    position: sticky; top: 0; z-index: 2; background: var(--paper);
+    padding: 12px var(--gutter); gap: 8px 10px;
+  }
   .request-heading h2 { font-size: clamp(28px, 8vw, 36px); }
-  .request-content { padding: 0 var(--gutter) 14px; }
-  .request-sheet-actions { padding: 12px var(--gutter) max(16px, env(safe-area-inset-bottom)); }
-  .request-sheet.is-keyboard .request-heading { padding-block: 8px; }
-  .request-sheet.is-keyboard .request-heading h2 { font-size: 27px; }
-  .request-sheet.is-keyboard .request-callback { display: none; }
-  .request-sheet.is-keyboard .request-sheet-actions { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px; padding-block: 10px; }
-  .request-sheet.is-keyboard .request-sheet-actions .btn { font-size: 14px; padding-inline: 8px; }
-  .request-sheet.is-keyboard .request-divider { display: none; }
+  .request-content { overflow: visible; padding: 0 var(--gutter) 14px; }
+  .request-sheet-actions {
+    position: sticky; bottom: 0; z-index: 2;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px 10px;
+    padding: 10px var(--gutter) max(12px, env(safe-area-inset-bottom));
+  }
+  .request-sheet-actions .request-divider { grid-column: 1 / -1; grid-row: 1; }
+  .request-sheet-actions .btn { padding: 10px 8px; font-size: 14px; }
+  #request-form :is(input, textarea) { scroll-margin-block: 12px; }
+  .request-sheet[open]:not(.is-closing) { animation-fill-mode: backwards; }
 }
 
 .lens-manufacturers { margin-top: 40px; scroll-margin-top: 18px; }
