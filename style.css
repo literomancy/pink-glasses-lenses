@@ -518,6 +518,7 @@ html:has(.product-sheet[open]) { overflow: hidden; }
 .visit-steps h3 { max-width: 17ch; margin: 0 0 20px; font: 650 var(--title-subsection)/1.12 system-ui,sans-serif; letter-spacing: -.045em; }
 .visit-steps p { max-width: 52ch; font-size: clamp(16px,1.25vw,20px); }
 .visit-steps p + p { margin-top: 12px; }
+.lens-guide-link { display: inline-flex; align-items: center; gap: .35em; color: var(--wine); }
 @media (min-width: 741px) {
   .visit-steps > li:nth-child(even) > img { grid-column: 2; grid-row: 1; }
   .visit-steps li:nth-child(even) > div { grid-column: 1; grid-row: 1; }
