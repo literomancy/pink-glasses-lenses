@@ -750,7 +750,7 @@ html:has(.product-sheet[open]) { overflow: hidden; }
     --banner-height: clamp(440px, calc(100svh - var(--header-height) - 80px), 500px);
     --banner-title: clamp(36px, 10.5vw, 44px);
     --banner-top: 18px;
-    --banner-bottom: 52px;
+    --banner-bottom: 80px;
     --banner-copy-width: 100%;
     --banner-gap: 10px;
   }
@@ -763,13 +763,14 @@ html:has(.product-sheet[open]) { overflow: hidden; }
     grid-template-rows: auto auto auto minmax(0, 1fr) auto;
     row-gap: var(--banner-gap); padding-block: var(--banner-top) var(--banner-bottom);
   }
+  .banner-art { bottom: 80px; }
   .banner-scene { background: #ecc8d4; }
   .banner-scene:nth-child(2) { background: #cadceb; }
   .banner-scene:nth-child(3) { background: #ecc4b2; }
   .banner-scene:nth-child(4) { background: #fddb95; }
   .banner-scene img {
     position: absolute; right: 0; bottom: 0;
-    width: auto; max-width: 100%; height: calc((var(--banner-height) - 210px) * 1.55);
+    width: auto; max-width: 100%; height: calc((var(--banner-height) - 280px) * 1.55);
     object-fit: contain; object-position: right bottom;
   }
   .banner-scene:nth-child(3) img { mask-image: linear-gradient(to right, transparent, #000 15%); }
@@ -777,18 +778,30 @@ html:has(.product-sheet[open]) { overflow: hidden; }
   .banner-copy p { font-size: 16px; line-height: 1.4; }
   .banner-copy p { max-width: 43ch; }
   .banner-copy:last-child h2 { font-size: calc(var(--banner-title) * .88); }
+  .banner-actions {
+    position: absolute; bottom: 0; left: 0; right: 0; z-index: 2; isolation: isolate;
+    height: 80px; padding-block: 16px; align-items: center;
+  }
+  .banner-actions::before {
+    content: ""; position: absolute; inset-block: 0; left: 50%; z-index: -1;
+    width: 100cqw; transform: translateX(-50%); background: var(--paper);
+    border-bottom: 1px solid var(--rule);
+  }
+  .banner-actions .btn { display: inline-flex; width: 100%; justify-content: center; min-height: 48px; }
+  .banner-controls { bottom: 80px; }
+
 }
 @media (max-width: 410px) {
   .banner-slider {
     --banner-title: clamp(36px, 10.5vw, 42px);
-    --banner-bottom: 52px;
+    --banner-bottom: 80px;
   }
 }
 @media (max-width: 360px) {
   .banner-copy h2 { font-size: calc(var(--banner-title) * .88); }
   .banner-slider {
     --banner-title: clamp(34px, 10.8vw, 39px);
-    --banner-bottom: 52px;
+    --banner-bottom: 80px;
   }
 }
 
