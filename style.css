@@ -716,15 +716,15 @@ html:has(.product-sheet[open]) { overflow: hidden; }
   font: inherit; cursor: pointer;
 }
 .banner-action[aria-hidden="true"] { pointer-events: none; }
-.banner-action-label { display: inline-block; pointer-events: none; transition: opacity 240ms ease, transform 240ms ease; }
-.banner-action[aria-hidden="true"] .banner-action-label { opacity: 0; transform: translateY(5px); }
+.banner-action-label { display: inline-block; pointer-events: none; transition: opacity 320ms ease-in-out; }
+.banner-action[aria-hidden="true"] .banner-action-label { opacity: 0; }
 .banner-action-arrow { position: absolute; top: 50%; right: 23px; transform: translateY(-50%); width: 16px; height: 16px; pointer-events: none; }
 .banner-actions .banner-action:focus-visible { outline-offset: -4px; }
 @media (max-width: 1200px) {
   .banner-action-surface { min-height: 48px; font-size: 16px; line-height: 1.25; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .banner-action-label { transition: none; transform: none !important; }
+  .banner-action-label { transition: none; }
 }
 .banner-slider.is-ready .banner-copy { transition: opacity 360ms ease, filter 360ms ease; }
 .banner-copy[aria-hidden="true"] { opacity: 0; filter: blur(4px); pointer-events: none; }
