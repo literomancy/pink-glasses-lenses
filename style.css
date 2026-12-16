@@ -1564,7 +1564,7 @@ html { -webkit-tap-highlight-color: transparent; }
 .lens-children { row-gap: 24px; }
 
 .lens-coating-photo { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 8px; margin-bottom: 18px; }
-.children-sun-illustrated { display: grid; grid-template-columns: minmax(0, .55fr) minmax(0, 1fr); align-items: center; gap: 26px; }
+.children-sun-illustrated { display: grid; grid-template-columns: minmax(0, .55fr) minmax(0, 1fr); align-items: start; gap: 26px; }
 .children-tint-photo { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 10px; }
 .lens-selection-illustrated {
   grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
