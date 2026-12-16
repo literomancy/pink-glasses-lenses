@@ -559,10 +559,8 @@ document.querySelectorAll('.gallery-card').forEach(card => {
 const slider = document.querySelector('.banner-slider');
 const banners = [...slider.querySelectorAll('.banner-copy')];
 const indicators = [...slider.querySelectorAll('.banner-dot')];
-const playButton = slider.querySelector('.banner-play');
 const scenes = [...slider.querySelectorAll('.banner-scene')];
 let bannerIndex = 0;
-let bannerPlaying = true;
 let bannerTimer;
 let bannerSwipe;
 
@@ -583,24 +581,17 @@ function showBanner(index) {
 }
 function scheduleBanner() {
   clearTimeout(bannerTimer);
-  if (bannerPlaying && !bannerSwipe && !document.hidden && !banners[bannerIndex].contains(document.activeElement)) {
+  if (!bannerSwipe && !document.hidden && !banners[bannerIndex].contains(document.activeElement)) {
     bannerTimer = setTimeout(() => {
       showBanner((bannerIndex + 1) % banners.length);
       scheduleBanner();
     }, 5000);
   }
 }
-function setBannerPlaying(value) {
-  bannerPlaying = value;
-  playButton.classList.toggle('is-paused', !value);
-  playButton.setAttribute('aria-label', value ? 'Приостановить смену баннеров' : 'Продолжить смену баннеров');
-  scheduleBanner();
-}
 indicators.forEach((button, index) => button.addEventListener('click', () => {
   showBanner(index);
   scheduleBanner();
 }));
-playButton.addEventListener('click', () => setBannerPlaying(!bannerPlaying));
 slider.addEventListener('pointerdown', event => {
   if (event.pointerType !== 'touch' || !event.isPrimary || event.target.closest('a, button')) return;
   bannerSwipe = { pointer: event.pointerId, x: event.clientX, y: event.clientY };
@@ -629,7 +620,7 @@ showBanner(0);
 banners.forEach(banner => { banner.hidden = false; });
 slider.classList.add('is-ready');
 slider.querySelector('.banner-controls').hidden = false;
-setBannerPlaying(bannerPlaying);
+scheduleBanner();
 
 // Keep the content mounted until the closing animation has finished.
 document.querySelectorAll('details.lens-detail').forEach(details => {
