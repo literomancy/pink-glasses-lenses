@@ -747,16 +747,16 @@ html:has(.product-sheet[open]) { overflow: hidden; }
 }
 @media (max-width: 599px) {
   .banner-slider {
-    --banner-height: clamp(581px, calc(600px + (100cqw - 430px) * .86), 750px);
-    --banner-title: clamp(44px, 10.94vw, 54px);
-    --banner-top: 17px;
-    --banner-bottom: 39px;
+    --banner-height: clamp(440px, calc(100svh - var(--header-height) - 80px), 500px);
+    --banner-title: clamp(36px, 10.5vw, 44px);
+    --banner-top: 18px;
+    --banner-bottom: 52px;
     --banner-copy-width: 100%;
     --banner-gap: 10px;
   }
   .banner-text {
     grid-template-rows: auto; padding-block: 0;
-    min-height: calc(var(--banner-height) + 56px);
+    min-height: var(--banner-height);
   }
   .banner-copy {
     grid-row: 1; grid-template-columns: minmax(0, 1fr);
@@ -767,23 +767,28 @@ html:has(.product-sheet[open]) { overflow: hidden; }
   .banner-scene:nth-child(2) { background: #cadceb; }
   .banner-scene:nth-child(3) { background: #ecc4b2; }
   .banner-scene:nth-child(4) { background: #fddb95; }
-  .banner-scene img { position: absolute; bottom: 0; height: auto; object-position: center bottom; }
+  .banner-scene img {
+    position: absolute; right: 0; bottom: 0;
+    width: auto; max-width: 100%; height: calc((var(--banner-height) - 210px) * 1.55);
+    object-fit: contain; object-position: right bottom;
+  }
+  .banner-scene:nth-child(3) img { mask-image: linear-gradient(to right, transparent, #000 15%); }
+  .banner-copy small { font-size: 11px; }
+  .banner-copy p { font-size: 16px; line-height: 1.4; }
   .banner-copy p { max-width: 43ch; }
   .banner-copy:last-child h2 { font-size: calc(var(--banner-title) * .88); }
 }
 @media (max-width: 410px) {
   .banner-slider {
-    --banner-height: clamp(557px, calc(570px + (100cqw - 390px) * .48), 580px);
-    --banner-title: clamp(39px, 11.28vw, 46px);
-    --banner-bottom: 40px;
+    --banner-title: clamp(36px, 10.5vw, 42px);
+    --banner-bottom: 52px;
   }
 }
 @media (max-width: 360px) {
   .banner-copy h2 { font-size: calc(var(--banner-title) * .88); }
   .banner-slider {
-    --banner-height: clamp(548px, calc(548px + (100cqw - 320px) * .28), 559px);
-    --banner-title: clamp(37px, 12.2vw, 42px);
-    --banner-bottom: 48px;
+    --banner-title: clamp(34px, 10.8vw, 39px);
+    --banner-bottom: 52px;
   }
 }
 
