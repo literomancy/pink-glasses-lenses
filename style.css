@@ -747,7 +747,7 @@ html:has(.product-sheet[open]) { overflow: hidden; }
 }
 @media (max-width: 599px) {
   .banner-slider {
-    --banner-height: clamp(440px, calc(100svh - var(--header-height) - 80px), 500px);
+    --banner-height: clamp(510px, calc(100svh - var(--header-height) - 80px), 550px);
     --banner-title: clamp(36px, 10.5vw, 44px);
     --banner-top: 18px;
     --banner-bottom: 44px;
@@ -768,12 +768,11 @@ html:has(.product-sheet[open]) { overflow: hidden; }
   .banner-scene:nth-child(3) { background: #ecc4b2; }
   .banner-scene:nth-child(4) { background: #fddb95; }
   .banner-scene img {
-    position: absolute; right: 0; bottom: 0;
-    width: auto; max-width: 100%; height: calc((var(--banner-height) - 270px) * 1.55);
-    object-fit: contain; object-position: right bottom;
-    clip-path: inset(calc((var(--banner-height) - 270px) * .55) 0 0);
+    position: absolute; top: 270px; right: 0; bottom: 0;
+    width: 100%; height: calc(var(--banner-height) - 270px);
+    object-fit: cover; object-position: center 70%;
+    mask-image: linear-gradient(to bottom, transparent, #000 20px);
   }
-  .banner-scene:nth-child(3) img { mask-image: linear-gradient(to right, transparent, #000 15%); }
   .banner-copy small { font-size: 11px; }
   .banner-copy p { max-width: 43ch; font-size: 16px; line-height: 1.4; }
   .banner-copy:last-child h2 { font-size: calc(var(--banner-title) * .88); }
