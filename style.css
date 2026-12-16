@@ -699,6 +699,7 @@ html:has(.product-sheet[open]) { overflow: hidden; }
 .banner-copy { display: grid; grid-column: 1; grid-row: 1 / span 5; grid-template-rows: subgrid; align-items: start; }
 .banner-copy small { font: 600 12px/1.4 system-ui,sans-serif; letter-spacing: .065em; }
 .banner-copy :is(h1,h2) { margin: 0; font: 560 var(--banner-title)/.98 system-ui,sans-serif; letter-spacing: -.057em; }
+.banner-copy :is(h1,h2) em { font: italic 400 1em/.98 Georgia,serif; }
 .banner-copy h1 br { display: initial; }
 .banner-copy h1 em::before { content: none; }
 .banner-copy p { max-width: 44ch; line-height: 1.38; }
@@ -779,11 +780,12 @@ html:has(.product-sheet[open]) { overflow: hidden; }
     width: auto; max-width: 100%; height: calc((var(--banner-height) - 210px) * 1.55);
     object-fit: contain; object-position: right bottom;
   }
-  .banner-scene:nth-child(3) img { mask-image: linear-gradient(to right, transparent, #000 15%); }
+  .banner-scene:nth-child(3) img {
+    width: 100%; height: 100%; object-fit: cover; object-position: center;
+  }
   .banner-copy small { font-size: 11px; }
   .banner-copy p { font-size: 16px; line-height: 1.4; }
   .banner-copy p { max-width: 43ch; }
-  .banner-copy:last-child h2 { font-size: calc(var(--banner-title) * .88); }
   .banner-actions {
     position: absolute; left: 50%; bottom: 0; width: 100cqw;
     height: var(--banner-action-height); transform: translateX(-50%);
@@ -803,7 +805,6 @@ html:has(.product-sheet[open]) { overflow: hidden; }
   }
 }
 @media (max-width: 360px) {
-  .banner-copy h2 { font-size: calc(var(--banner-title) * .88); }
   .banner-slider {
     --banner-title: clamp(34px, 10.8vw, 39px);
     --banner-bottom: 52px;
@@ -1666,4 +1667,25 @@ html { -webkit-tap-highlight-color: transparent; }
 .team-profiles .team-experience,
 .lens-selection p.lens-availability, .manufacturer-content .manufacturer-note {
   font-size: 14px; line-height: 1.5;
+}
+
+/* Full-width location shortcut below the hero action. */
+.salon-quick-contact {
+  display: block; width: 100cqw; margin-inline: calc((100% - 100cqw) / 2); padding: 0;
+  border-bottom: 1px solid var(--rule); background: #fff;
+}
+.salon-quick-contact > a {
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  width: 100%; min-height: 64px; margin: 0;
+  padding: 10px calc((100cqw - var(--page-width)) / 2); color: var(--ink);
+}
+.salon-quick-contact .quick-contact-address { display: inline-flex; align-items: center; gap: 8px; min-width: 0; }
+.salon-quick-contact .opening-hours { flex: none; }
+.salon-quick-contact > a:focus-visible { outline-offset: -3px; }
+@media (hover: hover) and (pointer: fine) {
+  .salon-quick-contact > a:hover { color: var(--wine); }
+}
+@media (max-width: 740px) {
+  .salon-quick-contact > a { min-height: 56px; gap: 8px; }
+  .salon-quick-contact .quick-contact-address { gap: 4px; }
 }
