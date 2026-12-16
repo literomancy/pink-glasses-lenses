@@ -520,6 +520,7 @@ html:has(.product-sheet[open]) { overflow: hidden; }
   gap: clamp(28px,6vw,90px); padding-block: clamp(24px,3vw,44px);
 }
 .visit-steps li:first-child { padding-top: 0; }
+.visit-steps li:last-child { padding-bottom: 0; }
 .visit-steps li + li { border-top: 1px solid var(--rule); }
 .visit-steps img { display: block; width: 100%; height: auto; aspect-ratio: 1.5; object-fit: cover; border-radius: 6px; }
 .visit-steps h3 { max-width: 17ch; margin: 0 0 20px; font: 650 var(--title-subsection)/1.12 system-ui,sans-serif; letter-spacing: -.045em; }
