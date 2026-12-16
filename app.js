@@ -72,6 +72,12 @@ window.visualViewport?.addEventListener('scroll', syncRequestViewport);
 window.addEventListener('resize', syncRequestViewport);
 requestSheet.addEventListener('close', syncRequestViewport);
 
+for (const name of ['name', 'message']) {
+  const field = requestForm.elements[name];
+  const validate = () => field.setCustomValidity(field.value && !field.value.trim() ? 'Заполните это поле.' : '');
+  field.addEventListener('input', validate);
+  field.addEventListener('change', validate);
+}
 requestForm.elements.phone.addEventListener('input', event => event.target.setCustomValidity(''));
 requestForm.addEventListener('submit', async event => {
   event.preventDefault();
