@@ -77,7 +77,7 @@ html:has(.certificate-viewer[open]) { overflow: hidden; }
 .certificate-viewer button:disabled { opacity: .3; cursor: default; }
 .viewer-stage {
   position: relative; min-width: 0; min-height: 0; overflow: hidden;
-  background: #eee8e6; touch-action: none; overscroll-behavior: contain;
+  background: var(--paper); touch-action: none; overscroll-behavior: contain;
   user-select: none; -webkit-user-select: none; outline: none;
 }
 .viewer-stage:focus-visible { outline: 2px solid var(--wine); outline-offset: -4px; }
@@ -822,23 +822,31 @@ html:has(.request-sheet[open]) { overflow: hidden; }
 }
 button[data-request] { border: 0; }
 button.secondary[data-request] { padding: 0; }
-.request-sheet {
+.request-sheet, .certificate-viewer {
   --sheet-away: translateX(100%);
   --sheet-duration: 320ms;
   --sheet-away-opacity: 1;
 }
-.request-sheet[open] {
+.request-sheet[open], .certificate-viewer[open] {
   animation: request-sheet-in var(--sheet-duration) cubic-bezier(.22,.78,.2,1) both;
 }
-.request-sheet[open].is-closing {
+.request-sheet[open].is-closing, .certificate-viewer[open].is-closing {
   pointer-events: none;
   animation: request-sheet-out var(--sheet-duration) cubic-bezier(.4,0,.7,.3) both;
 }
-.request-sheet::backdrop {
+.request-sheet::backdrop, .certificate-viewer::backdrop {
   animation: request-backdrop-in var(--sheet-duration) ease both;
 }
-.request-sheet.is-closing::backdrop {
+.request-sheet.is-closing::backdrop, .certificate-viewer.is-closing::backdrop {
   animation: request-backdrop-out var(--sheet-duration) ease both;
+}
+.certificate-viewer { --sheet-away: translateY(16px); --sheet-away-opacity: 0; }
+.certificate-viewer[open]:not(.is-closing) { animation-fill-mode: backwards; }
+@media (max-width: 740px), (max-height: 540px) {
+  .certificate-viewer { --sheet-away: translateY(100%); --sheet-away-opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .certificate-viewer { --sheet-away: translateY(16px); --sheet-away-opacity: 0; }
 }
 @keyframes request-sheet-in { from { transform: var(--sheet-away); opacity: var(--sheet-away-opacity); } }
 @keyframes request-sheet-out { to { transform: var(--sheet-away); opacity: var(--sheet-away-opacity); } }

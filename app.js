@@ -345,11 +345,21 @@ function showCertificate(index) {
   renderViewer();
   const loadId = ++viewerLoadId;
   const image = new Image();
-  image.onload = () => {
+  image.onload = async () => {
+    if (loadId !== viewerLoadId || !viewer.open) return;
+    viewerImage.src = image.src;
+    try {
+      await viewerImage.decode();
+    } catch {
+      if (loadId !== viewerLoadId || !viewer.open) return;
+      viewerLoading.hidden = true;
+      viewerError.hidden = false;
+      viewerStage.setAttribute('aria-busy', 'false');
+      return;
+    }
     if (loadId !== viewerLoadId || !viewer.open) return;
     viewerNaturalWidth = image.naturalWidth;
     viewerNaturalHeight = image.naturalHeight;
-    viewerImage.src = image.src;
     viewerLoading.hidden = true;
     viewerDocument.hidden = false;
     viewerStage.setAttribute('aria-busy', 'false');
@@ -370,13 +380,9 @@ let viewerSheetDrag;
 async function closeCertificateViewer() {
   if (!viewer.open || viewerClosing) return;
   viewerClosing = true;
-  if (viewerSheetMedia.matches && !reducedMotion.matches) {
-    const animation = viewer.animate([
-      { transform: viewer.style.transform || 'translateY(0)' },
-      { transform: 'translateY(100%)' }
-    ], { duration: 220, easing: 'cubic-bezier(.4, 0, 1, 1)' });
-    await animation.finished.catch(() => {});
-  }
+  viewer.classList.add('is-closing');
+  const animation = viewer.getAnimations().find(item => item.animationName === 'request-sheet-out');
+  if (animation) await animation.finished.catch(() => {});
   viewer.close();
 }
 viewer.addEventListener('cancel', event => {
@@ -420,7 +426,6 @@ document.querySelectorAll('.documents').forEach(group => {
       viewerClosing = false;
       viewer.style.removeProperty('transform');
       viewer.showModal();
-      if (viewerSheetMedia.matches && !reducedMotion.matches) viewer.animate([{ transform: 'translateY(100%)' }, { transform: 'translateY(0)' }], { duration: 280, easing: 'cubic-bezier(.2, .8, .2, 1)' });
       showCertificate(index);
     });
   });
@@ -428,6 +433,7 @@ document.querySelectorAll('.documents').forEach(group => {
 viewer.querySelector('.viewer-close').addEventListener('click', () => void closeCertificateViewer());
 viewer.addEventListener('close', () => {
   viewerClosing = false;
+  viewer.classList.remove('is-closing');
   viewerSheetDrag = undefined;
   viewer.style.removeProperty('transform');
   ++viewerLoadId;
