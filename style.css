@@ -264,11 +264,11 @@ aside { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10p
 }
 .repair h2 { margin-bottom: clamp(16px, 2vw, 24px); }
 .repair p { max-width: 43ch; font-size: clamp(17px, 1.4vw, 20px); }
-.repair-actions {
+.repair-actions, .step-actions, .lens-selection-actions {
   display: flex; align-items: center; flex-wrap: wrap;
   gap: 12px 20px; margin-top: clamp(18px, 2vw, 28px);
 }
-.repair-actions :is(.btn, .secondary) { margin: 0; white-space: nowrap; }
+.repair-actions :is(.btn, .secondary), .step-actions .btn, .lens-selection-actions :is(.btn, a) { margin: 0; white-space: nowrap; }
 @media (max-width: 740px) {
   .repair { grid-template-columns: minmax(0, 1fr); grid-template-areas: "photo" "copy"; }
   .repair-actions .btn { padding-inline: 16px; }
@@ -1514,7 +1514,6 @@ html { -webkit-tap-highlight-color: transparent; }
 .lens-selection h3 { margin: 0 0 14px; }
 .lens-selection p { max-width: 66ch; }
 .lens-selection p.lens-availability { margin-top: 12px; font-size: 14px; color: #75656c; }
-.lens-selection-actions { display: grid; justify-items: center; gap: 16px; }
 .lens-selection-actions .btn { margin: 0; white-space: nowrap; }
 .lens-selection-actions > a { text-decoration: underline; text-underline-offset: .2em; }
 @media (max-width: 960px) {
@@ -1522,7 +1521,6 @@ html { -webkit-tap-highlight-color: transparent; }
   .lens-coating-grid { gap: 12px; }
   .lens-coating-grid > div { padding: 18px; }
   .lens-selection { grid-template-columns: minmax(0, 1fr); }
-  .lens-selection-actions { display: flex; flex-wrap: wrap; justify-content: flex-start; gap: 18px 24px; }
 }
 @media (max-width: 740px) {
   .lens-type { grid-template-columns: minmax(0, 1fr); gap: 22px; padding-block: 28px; scroll-margin-top: 18px; }
@@ -1570,14 +1568,13 @@ html { -webkit-tap-highlight-color: transparent; }
 .children-tint-photo { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 10px; }
 .lens-selection-illustrated {
   grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
-  grid-template-areas: "image copy" "image actions"; gap: 20px clamp(28px, 4vw, 64px); align-items: start;
+  grid-template-areas: "image copy"; gap: 20px clamp(28px, 4vw, 64px); align-items: start;
 }
 .lens-selection-photo { grid-area: image; display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; border: 1px solid var(--photo-border); border-radius: 12px; }
 .lens-selection-illustrated > div:not(.lens-selection-actions) { grid-area: copy; }
-.lens-selection-illustrated .lens-selection-actions { grid-area: actions; display: flex; flex-wrap: wrap; align-items: center; gap: 18px 24px; }
 @media (max-width: 740px) {
   .children-sun-illustrated { grid-template-columns: minmax(0, 1fr); gap: 20px; }
-  .lens-selection-illustrated { grid-template-columns: minmax(0, 1fr); grid-template-areas: "image" "copy" "actions"; gap: 24px; }
+  .lens-selection-illustrated { grid-template-columns: minmax(0, 1fr); grid-template-areas: "image" "copy"; gap: 24px; }
 }
 
 /* Keep contact actions visible while only the fields scroll. */
