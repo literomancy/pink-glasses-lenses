@@ -614,11 +614,8 @@
       <fieldset class="request-fields" aria-label="Данные для обратного звонка">
         <label>Как&nbsp;вас зовут<input name="name" autocomplete="given-name" maxlength="80" required></label>
         <label>Телефон<input name="phone" type="tel" autocomplete="tel" placeholder="+7 999 123-45-67" maxlength="28" required></label>
-        <details class="request-extra">
-          <summary>Почта и&nbsp;комментарий <small>по&nbsp;желанию</small></summary>
-          <div><label>Электронная почта<input name="email" type="email" autocomplete="email" placeholder="name@example.ru"></label>
-          <label>Комментарий<textarea name="message" rows="2" maxlength="600"></textarea></label></div>
-        </details>
+        <label>Электронная почта<input name="email" type="email" autocomplete="email" placeholder="name@example.ru" required></label>
+        <label>Комментарий<textarea name="message" rows="2" maxlength="600" required></textarea></label>
       </fieldset>
       <p id="request-error" class="request-error" role="alert" tabindex="-1" hidden></p>
     </form>
@@ -634,7 +631,7 @@
   <span class="brand">Розовые очки</span>
   <a class="back-to-top" href="#">Наверх <span aria-hidden="true"><svg class="icon-arrow icon-arrow--up" width="16" height="16" aria-hidden="true" focusable="false"><use href="#arrow-straight"/></svg></span></a>
 </footer>
-<script src="app.js?v=32">
+<script src="app.js?v=33">
 </script>
 </body>
 </html>

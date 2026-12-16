@@ -12,7 +12,6 @@ document.querySelectorAll('[data-request]').forEach(button => {
     requestForm.hidden = false;
     requestStatus.hidden = true;
     if (!requestSending) requestError.hidden = true;
-    requestSheet.querySelector('.request-extra').open = Boolean(requestForm.elements.email.value || requestForm.elements.message.value);
     requestSheet.showModal();
     syncRequestViewport();
     if (!phoneLayout.matches) requestForm.elements.name.focus();
@@ -72,10 +71,6 @@ window.visualViewport?.addEventListener('resize', syncRequestViewport);
 window.visualViewport?.addEventListener('scroll', syncRequestViewport);
 window.addEventListener('resize', syncRequestViewport);
 requestSheet.addEventListener('close', syncRequestViewport);
-requestForm.addEventListener('invalid', event => {
-  const extra = event.target.closest('.request-extra');
-  if (extra) extra.open = true;
-}, true);
 
 requestForm.elements.phone.addEventListener('input', event => event.target.setCustomValidity(''));
 requestForm.addEventListener('submit', async event => {
@@ -91,7 +86,6 @@ requestForm.addEventListener('submit', async event => {
   if (requestForm.elements._honey.value) return;
 
   const data = new FormData(requestForm);
-  if (!data.get('email').trim()) data.delete('email');
   data.set('Страница', location.href);
   const fields = requestForm.querySelector('fieldset');
   const submit = requestSheet.querySelector('.request-submit');
