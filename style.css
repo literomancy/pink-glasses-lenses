@@ -1517,7 +1517,7 @@ html { -webkit-tap-highlight-color: transparent; }
 .lens-coating-grid p + p { margin-top: 12px; }
 .lens-selection {
   display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center;
-  gap: 32px; margin-top: 32px; padding-block: 32px; border-block: 1px solid var(--rule);
+  gap: 32px; margin-top: 32px; padding-block: 32px;
 }
 .lens-selection h3 { margin: 0 0 14px; }
 .lens-selection p { max-width: 66ch; }
