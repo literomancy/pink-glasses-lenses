@@ -560,6 +560,8 @@ const slider = document.querySelector('.banner-slider');
 const banners = [...slider.querySelectorAll('.banner-copy')];
 const indicators = [...slider.querySelectorAll('.banner-dot')];
 const scenes = [...slider.querySelectorAll('.banner-scene')];
+const bannerActionGroup = slider.querySelector('.banner-actions');
+const bannerActions = [...bannerActionGroup.querySelectorAll('.banner-action')];
 let bannerIndex = 0;
 let bannerTimer;
 let bannerSwipe;
@@ -572,6 +574,11 @@ function showBanner(index) {
     });
   }
   bannerIndex = index;
+  bannerActions.forEach(action => {
+    const active = action.dataset.action === banners[index].dataset.action;
+    action.inert = !active;
+    action.setAttribute('aria-hidden', String(!active));
+  });
   banners.forEach((banner, i) => {
     banner.inert = i !== index;
     banner.setAttribute('aria-hidden', String(i !== index));
@@ -581,7 +588,9 @@ function showBanner(index) {
 }
 function scheduleBanner() {
   clearTimeout(bannerTimer);
-  if (!bannerSwipe && !document.hidden && !banners[bannerIndex].contains(document.activeElement)) {
+  if (!bannerSwipe && !document.hidden &&
+      !banners[bannerIndex].contains(document.activeElement) &&
+      !bannerActionGroup.contains(document.activeElement)) {
     bannerTimer = setTimeout(() => {
       showBanner((bannerIndex + 1) % banners.length);
       scheduleBanner();

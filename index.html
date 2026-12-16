@@ -8,7 +8,7 @@
 <title>Розовые очки&nbsp;— салон оптики в&nbsp;Москве</title>
 <link rel="icon" href="favicon.svg?v=2" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=2">
-<link rel="stylesheet" href="style.css?v=147">
+<link rel="stylesheet" href="style.css?v=148">
 </head>
 <body>
 <svg class="icon-definitions" xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true">
@@ -73,23 +73,27 @@
   </picture>
 </div>
 <div class="banner-text">
-  <div class="banner-copy">
+  <div class="banner-copy" data-action="request">
 <small>САЛОН ОПТИКИ В&nbsp;МОСКВЕ</small>
 <h1>Посмотрите<br>на&nbsp;мир <em>иначе</em></h1>
 <p>Очки для&nbsp;взрослых и&nbsp;детей. Проверим зрение, подберём линзы и&nbsp;найдём вашу оправу.</p>
-<div class="banner-actions"><button type="button" class="btn" data-request commandfor="request-sheet" command="show-modal" aria-haspopup="dialog" aria-controls="request-sheet">Записаться на&nbsp;проверку <svg class="icon-arrow" width="16" height="16" aria-hidden="true" focusable="false"><use href="#arrow-diagonal"/></svg></button></div>
   </div>
-  <div class="banner-copy" hidden>
+  <div class="banner-copy" data-action="request" hidden>
 <small>САЛОН ОПТИКИ В&nbsp;МОСКВЕ</small><h2>Проверка зрения<br><em>бесплатно</em></h2><p>Оптометрист проверит остроту зрения и&nbsp;подберёт коррекцию. Позвоните, чтобы выбрать время.</p>
-<div class="banner-actions"><button type="button" class="btn" data-request commandfor="request-sheet" command="show-modal" aria-haspopup="dialog" aria-controls="request-sheet">Записаться на&nbsp;проверку <svg class="icon-arrow" width="16" height="16" aria-hidden="true" focusable="false"><use href="#arrow-diagonal"/></svg></button></div>
   </div>
-  <div class="banner-copy" hidden>
+  <div class="banner-copy" data-action="availability" hidden>
 <small>САЛОН ОПТИКИ В&nbsp;МОСКВЕ</small><h2>Брендовые оправы<br><em>от&nbsp;19&nbsp;900&nbsp;₽</em></h2><p>Prada, Ray-Ban, Miu Miu и&nbsp;другие марки. Примерьте оправы в&nbsp;салоне на&nbsp;Боровском шоссе.</p>
-<div class="banner-actions"><a class="btn" href="tel:+74957806364">Уточнить наличие <svg class="icon-arrow" width="16" height="16" aria-hidden="true" focusable="false"><use href="#arrow-diagonal"/></svg></a></div>
   </div>
-  <div class="banner-copy" hidden>
+  <div class="banner-copy" data-action="offer" hidden>
 <small>САЛОН ОПТИКИ В&nbsp;МОСКВЕ</small><h2>Солнцезащитные<br>очки <em>−50%</em></h2><p>Уточните в&nbsp;салоне, какие солнцезащитные очки участвуют в&nbsp;акции.</p>
-<div class="banner-actions"><a class="btn" href="tel:+74957806364">Узнать об&nbsp;акции <svg class="icon-arrow" width="16" height="16" aria-hidden="true" focusable="false"><use href="#arrow-diagonal"/></svg></a></div>
+  </div>
+  <div class="banner-actions">
+    <div class="banner-action-surface">
+      <button type="button" class="banner-action" data-action="request" data-request commandfor="request-sheet" command="show-modal" aria-haspopup="dialog" aria-controls="request-sheet"><span class="banner-action-label">Записаться на&nbsp;проверку</span></button>
+      <a class="banner-action" data-action="availability" href="tel:+74957806364" aria-hidden="true" inert><span class="banner-action-label">Уточнить наличие</span></a>
+      <a class="banner-action" data-action="offer" href="tel:+74957806364" aria-hidden="true" inert><span class="banner-action-label">Узнать об&nbsp;акции</span></a>
+      <svg class="banner-action-arrow icon-arrow" width="16" height="16" aria-hidden="true" focusable="false"><use href="#arrow-diagonal"/></svg>
+    </div>
   </div>
 </div>
 <div class="banner-controls" hidden>
@@ -638,7 +642,7 @@
   <span class="brand">Розовые очки</span>
   <a class="back-to-top" href="#">Наверх <span aria-hidden="true"><svg class="icon-arrow icon-arrow--up" width="16" height="16" aria-hidden="true" focusable="false"><use href="#arrow-straight"/></svg></span></a>
 </footer>
-<script src="app.js?v=38">
+<script src="app.js?v=39">
 </script>
 </body>
 </html>
